@@ -1,0 +1,1364 @@
+{
+  "assets": [
+    {
+      "uuid": "006c85c7-51d5-4825-b27b-471910c70904",
+      "name": "image.png",
+      "declared_size": 304156,
+      "source_url": "https://codeberg.org/attachments/006c85c7-51d5-4825-b27b-471910c70904",
+      "references": [
+        {
+          "kind": "record",
+          "number": 12
+        }
+      ],
+      "archive_filename": "006c85c7-51d5-4825-b27b-471910c70904.png",
+      "bytes": 304156,
+      "sha256": "a0f528bbe7d28d362ed364bc909f2ba57571a39a33565161e61d8eeb5a064ad7",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "08bb38e4-ef2e-4cf7-8e08-a1a06ec3f769",
+      "name": "Move task.mp4",
+      "declared_size": 6632636,
+      "source_url": "https://codeberg.org/attachments/08bb38e4-ef2e-4cf7-8e08-a1a06ec3f769",
+      "references": [
+        {
+          "kind": "record",
+          "number": 170
+        }
+      ],
+      "archive_filename": "08bb38e4-ef2e-4cf7-8e08-a1a06ec3f769.mp4",
+      "bytes": 6632636,
+      "sha256": "3a3f1e0dc05c1c076b02d07c860ecd487908c49a1403dc2a0eb9787134bb3722",
+      "content_type": "video/mp4"
+    },
+    {
+      "uuid": "0c3c7584-7355-4e37-9b46-bb082e8539b1",
+      "name": "изображение.png",
+      "declared_size": 48513,
+      "source_url": "https://codeberg.org/attachments/0c3c7584-7355-4e37-9b46-bb082e8539b1",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 41
+        }
+      ],
+      "archive_filename": "0c3c7584-7355-4e37-9b46-bb082e8539b1.png",
+      "bytes": 48513,
+      "sha256": "87cd4119ec498b4d0554f3370418e1ea96ee82c574a102d2f437538e8f6d4280",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "15af910a-4eb7-4f18-a9e3-74e541c77af8",
+      "name": "embedded collapsible.png",
+      "declared_size": 34211,
+      "source_url": "https://codeberg.org/attachments/15af910a-4eb7-4f18-a9e3-74e541c77af8",
+      "references": [
+        {
+          "kind": "record",
+          "number": 187
+        }
+      ],
+      "archive_filename": "15af910a-4eb7-4f18-a9e3-74e541c77af8.png",
+      "bytes": 34211,
+      "sha256": "124b5da803a693dc262e3fbafe67b9adc42d10cfc0fce760cb211adaa47bce46",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "1838d916-77af-4559-9061-ab84b6f43585",
+      "name": "Screenshot 2026-06-03 at 1.49.49 pm.png",
+      "declared_size": 195464,
+      "source_url": "https://codeberg.org/attachments/1838d916-77af-4559-9061-ab84b6f43585",
+      "references": [
+        {
+          "kind": "record",
+          "number": 74
+        }
+      ],
+      "archive_filename": "1838d916-77af-4559-9061-ab84b6f43585.png",
+      "bytes": 195464,
+      "sha256": "3d7273ec3c62361db98f3c6487bd70fb5098569eda59ac7b4bdc636b93854a2a",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "19ef0dcf-55ab-4c0b-864b-2f1a5d2b59be",
+      "name": "image.png",
+      "declared_size": 48906,
+      "source_url": "https://codeberg.org/attachments/19ef0dcf-55ab-4c0b-864b-2f1a5d2b59be",
+      "references": [
+        {
+          "kind": "record",
+          "number": 69
+        }
+      ],
+      "archive_filename": "19ef0dcf-55ab-4c0b-864b-2f1a5d2b59be.png",
+      "bytes": 48906,
+      "sha256": "8a2e11d9a29fc79d6c279c553f6e18f0932f7ce7a528cdd7b25a7463861de50f",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "1c5dba11-575e-4db6-81ef-84cedf330aae",
+      "name": "image.png",
+      "declared_size": 2642,
+      "source_url": "https://codeberg.org/attachments/1c5dba11-575e-4db6-81ef-84cedf330aae",
+      "references": [
+        {
+          "kind": "record",
+          "number": 32
+        }
+      ],
+      "archive_filename": "1c5dba11-575e-4db6-81ef-84cedf330aae.png",
+      "bytes": 2642,
+      "sha256": "efcce244250b54855d98e7eda849349b9fe06aeb8755417519926a5ccf417413",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "21b9a5c5-ab15-4034-a821-9d8e2654ad6e",
+      "name": "image.png",
+      "declared_size": 87814,
+      "source_url": "https://codeberg.org/attachments/21b9a5c5-ab15-4034-a821-9d8e2654ad6e",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 63
+        }
+      ],
+      "archive_filename": "21b9a5c5-ab15-4034-a821-9d8e2654ad6e.png",
+      "bytes": 87814,
+      "sha256": "100a8057a0f80597e45e081371866c6121aea394b45f97156438fce12ed9323a",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "259b7429-f9fe-46aa-ba05-0a167fa84e4e",
+      "name": "Screenrecorder-2026-06-29-05-31-10-650.mp4",
+      "declared_size": 6256905,
+      "source_url": "https://codeberg.org/attachments/259b7429-f9fe-46aa-ba05-0a167fa84e4e",
+      "references": [
+        {
+          "kind": "record",
+          "number": 191
+        }
+      ],
+      "archive_filename": "259b7429-f9fe-46aa-ba05-0a167fa84e4e.mp4",
+      "bytes": 6256905,
+      "sha256": "0f27574da05e1629b019d460d11060aef6d1428e0176012858d47d78dad48bd8",
+      "content_type": "video/mp4"
+    },
+    {
+      "uuid": "25f27206-1af8-4fd1-bd19-06c3365c97e2",
+      "name": "Captura de Tela 2026-06-19 às 11.08.53.png",
+      "declared_size": 21346,
+      "source_url": "https://codeberg.org/attachments/25f27206-1af8-4fd1-bd19-06c3365c97e2",
+      "references": [
+        {
+          "kind": "record",
+          "number": 146
+        }
+      ],
+      "archive_filename": "25f27206-1af8-4fd1-bd19-06c3365c97e2.png",
+      "bytes": 21346,
+      "sha256": "6dadac80b40df4c9e39a9532789311095b65d28a6d9ca1cde6e352b933bc3b99",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "2619553a-0151-40cb-b771-52a25913acc5",
+      "name": "Font size - Medium Screenshot 2026-06-27 at 20.59.17.png",
+      "declared_size": 712231,
+      "source_url": "https://codeberg.org/attachments/2619553a-0151-40cb-b771-52a25913acc5",
+      "references": [
+        {
+          "kind": "record",
+          "number": 181
+        }
+      ],
+      "archive_filename": "2619553a-0151-40cb-b771-52a25913acc5.png",
+      "bytes": 712231,
+      "sha256": "22a7953bdb968d16b7c561395ef09385e6dd1dd511b0380d528d582991ed231a",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "2720f9a1-135e-4225-81b9-a9fc0980b4be",
+      "name": "image.png",
+      "declared_size": 5587,
+      "source_url": "https://codeberg.org/attachments/2720f9a1-135e-4225-81b9-a9fc0980b4be",
+      "references": [
+        {
+          "kind": "record",
+          "number": 81
+        }
+      ],
+      "archive_filename": "2720f9a1-135e-4225-81b9-a9fc0980b4be.png",
+      "bytes": 5587,
+      "sha256": "fdb7253c8f157d80e04de0ecb63746493851263c23b08ee0852aa85338922f75",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "27360587-8221-43fd-b4da-fb612bf0d8f0",
+      "name": "callout02.png",
+      "declared_size": 20591,
+      "source_url": "https://codeberg.org/attachments/27360587-8221-43fd-b4da-fb612bf0d8f0",
+      "references": [
+        {
+          "kind": "record",
+          "number": 186
+        }
+      ],
+      "archive_filename": "27360587-8221-43fd-b4da-fb612bf0d8f0.png",
+      "bytes": 20591,
+      "sha256": "ff008667bd0be9f08f724ab5834b405d811fc7b9499f8e200b920374117b3705",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "27e2d42c-fe3c-4b79-a84f-c5eaee2c403f",
+      "name": "image.png",
+      "declared_size": 80233,
+      "source_url": "https://codeberg.org/attachments/27e2d42c-fe3c-4b79-a84f-c5eaee2c403f",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 58
+        }
+      ],
+      "archive_filename": "27e2d42c-fe3c-4b79-a84f-c5eaee2c403f.png",
+      "bytes": 80233,
+      "sha256": "daf7ec398aba575ac7fb3eca476804c4f4593d2ca466821da895f762506287df",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "288f5e5a-50ed-4e19-942f-789a0c9f7448",
+      "name": "2026-06-10_134737.jpg",
+      "declared_size": 11663,
+      "source_url": "https://codeberg.org/attachments/288f5e5a-50ed-4e19-942f-789a0c9f7448",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 87
+        }
+      ],
+      "archive_filename": "288f5e5a-50ed-4e19-942f-789a0c9f7448.jpg",
+      "bytes": 11663,
+      "sha256": "a8c616d5fe86543e366772eb718664fc736a78f6ae7474b646d154e7b403d421",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "2b43bf12-07d5-429e-9242-423ac369c510",
+      "name": "Screenshot_20260625_125718_Settings.jpg",
+      "declared_size": 99250,
+      "source_url": "https://codeberg.org/attachments/2b43bf12-07d5-429e-9242-423ac369c510",
+      "references": [
+        {
+          "kind": "record",
+          "number": 171
+        }
+      ],
+      "archive_filename": "2b43bf12-07d5-429e-9242-423ac369c510.jpg",
+      "bytes": 99250,
+      "sha256": "9de3f133b54d81a453fba75ad48fca819fb1c68c53f99736b4c8f510905c9b96",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "2c4b2a89-73dd-4297-b67b-2c9e4d171f63",
+      "name": "Screenshot 2026-02-18 144220.png",
+      "declared_size": 6943,
+      "source_url": "https://codeberg.org/attachments/2c4b2a89-73dd-4297-b67b-2c9e4d171f63",
+      "references": [
+        {
+          "kind": "record",
+          "number": 7
+        }
+      ],
+      "archive_filename": "2c4b2a89-73dd-4297-b67b-2c9e4d171f63.png",
+      "bytes": 6943,
+      "sha256": "e346c2f552f1a305859db51ea4c15e1dc1797dd3907c44866f0ae6f1484e3cf6",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "34d52880-7bc5-45b9-a893-611ff09105b4",
+      "name": "after(2 - source editor).png",
+      "declared_size": 12987,
+      "source_url": "https://codeberg.org/attachments/34d52880-7bc5-45b9-a893-611ff09105b4",
+      "references": [
+        {
+          "kind": "record",
+          "number": 8
+        }
+      ],
+      "archive_filename": "34d52880-7bc5-45b9-a893-611ff09105b4.png",
+      "bytes": 12987,
+      "sha256": "e8ee0520cf8c43e2662f7809fd35796a86af81d783b0205341ef0e1701f0d00e",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "3883859a-c3d1-4097-b183-c03c57ccb58c",
+      "name": "helixnotes-menuslip2.png",
+      "declared_size": 7028,
+      "source_url": "https://codeberg.org/attachments/3883859a-c3d1-4097-b183-c03c57ccb58c",
+      "references": [
+        {
+          "kind": "record",
+          "number": 178
+        }
+      ],
+      "archive_filename": "3883859a-c3d1-4097-b183-c03c57ccb58c.png",
+      "bytes": 7028,
+      "sha256": "31721077bcf69192579f79b49fd6cb62a0baab09e142da24ee6429912b0ef465",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "3d5b8930-08e3-4c24-9a27-62d187db3668",
+      "name": "Screenshot 2026-06-03 at 1.50.13 pm.png",
+      "declared_size": 188518,
+      "source_url": "https://codeberg.org/attachments/3d5b8930-08e3-4c24-9a27-62d187db3668",
+      "references": [
+        {
+          "kind": "record",
+          "number": 74
+        }
+      ],
+      "archive_filename": "3d5b8930-08e3-4c24-9a27-62d187db3668.png",
+      "bytes": 188518,
+      "sha256": "b0eb76114112a0d272ade96936387b607108457673870fc31bd20f961a0f485a",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "415f3c81-f6f1-4244-939d-fa73463fbede",
+      "name": "Gravando 2026-05-05 171026.mp4",
+      "declared_size": 811815,
+      "source_url": "https://codeberg.org/attachments/415f3c81-f6f1-4244-939d-fa73463fbede",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 34
+        }
+      ],
+      "archive_filename": "415f3c81-f6f1-4244-939d-fa73463fbede.mp4",
+      "bytes": 811815,
+      "sha256": "f28e3ce5b540ead9bc2c8861c65e193d4c531326315c0b744cd24af7ad88b7fd",
+      "content_type": "video/mp4"
+    },
+    {
+      "uuid": "417ef495-827d-4a08-900b-e262cd03ce0b",
+      "name": "2026-06-22_085353.jpg",
+      "declared_size": 11055,
+      "source_url": "https://codeberg.org/attachments/417ef495-827d-4a08-900b-e262cd03ce0b",
+      "references": [
+        {
+          "kind": "record",
+          "number": 155
+        }
+      ],
+      "archive_filename": "417ef495-827d-4a08-900b-e262cd03ce0b.jpg",
+      "bytes": 11055,
+      "sha256": "b462768429ff50e764965e8d09a0f174d5d76d07949edd5adab4bfdebb9a7da7",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "44538a08-906c-4aad-9f09-cb573b2eaa71",
+      "name": "image.png",
+      "declared_size": 82258,
+      "source_url": "https://codeberg.org/attachments/44538a08-906c-4aad-9f09-cb573b2eaa71",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 63
+        }
+      ],
+      "archive_filename": "44538a08-906c-4aad-9f09-cb573b2eaa71.png",
+      "bytes": 82258,
+      "sha256": "5584a85c57d2c916b395f113ca51bf21ae7cfd5bc4597fe11df573f3798bd639",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "48f5a970-57e7-4473-8b95-714dcdf082f0",
+      "name": "image.png",
+      "declared_size": 14986,
+      "source_url": "https://codeberg.org/attachments/48f5a970-57e7-4473-8b95-714dcdf082f0",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 140
+        }
+      ],
+      "archive_filename": "48f5a970-57e7-4473-8b95-714dcdf082f0.png",
+      "bytes": 14986,
+      "sha256": "b3b066274325ccb4694fe007387476f994218dc97e264c1afc46fe59eb4524a1",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "4ccf5eab-1732-4944-82f9-d6178823ccf8",
+      "name": "flake.nix",
+      "declared_size": 740,
+      "source_url": "https://codeberg.org/attachments/4ccf5eab-1732-4944-82f9-d6178823ccf8",
+      "references": [
+        {
+          "kind": "record",
+          "number": 18
+        }
+      ],
+      "archive_filename": "4ccf5eab-1732-4944-82f9-d6178823ccf8.nix",
+      "bytes": 740,
+      "sha256": "de5b5a1c907bde5569d6959eb1eea47fdfdd1c4acc767c4db3ff06f2b80f11fb",
+      "content_type": null
+    },
+    {
+      "uuid": "4cdc7084-0610-4537-8022-189efd447535",
+      "name": "Screenshot_20260625_125722_Permission controller.jpg",
+      "declared_size": 250763,
+      "source_url": "https://codeberg.org/attachments/4cdc7084-0610-4537-8022-189efd447535",
+      "references": [
+        {
+          "kind": "record",
+          "number": 171
+        }
+      ],
+      "archive_filename": "4cdc7084-0610-4537-8022-189efd447535.jpg",
+      "bytes": 250763,
+      "sha256": "66742ddcf8ba12d03722acac1af0bd83ed8947b64460c8ae47e9addec064fb9f",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "4cf1b394-4b1e-4fd3-9350-3543fc8ccd87",
+      "name": "Screenshot_20260624-140742.png",
+      "declared_size": 126114,
+      "source_url": "https://codeberg.org/attachments/4cf1b394-4b1e-4fd3-9350-3543fc8ccd87",
+      "references": [
+        {
+          "kind": "record",
+          "number": 163
+        }
+      ],
+      "archive_filename": "4cf1b394-4b1e-4fd3-9350-3543fc8ccd87.png",
+      "bytes": 126114,
+      "sha256": "5c3420dd4e87947938c8c10904395472cfbf84f5dbaff1be330f4fb03d63dcc6",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "4cfed145-f545-4b49-af8e-cd88a2950520",
+      "name": "1776539480659(1).jpg",
+      "declared_size": 224725,
+      "source_url": "https://codeberg.org/attachments/4cfed145-f545-4b49-af8e-cd88a2950520",
+      "references": [
+        {
+          "kind": "record",
+          "number": 47
+        }
+      ],
+      "archive_filename": "4cfed145-f545-4b49-af8e-cd88a2950520.jpg",
+      "bytes": 224725,
+      "sha256": "32853096de7ebd6784500e092dab7268aa7dbb93282cf1e1c2b1fa2fe21daa6c",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "4d9adeb3-8f3d-4d48-a0f5-d50f0190e862",
+      "name": "Screenshot_20260315_121914.png",
+      "declared_size": 52520,
+      "source_url": "https://codeberg.org/attachments/4d9adeb3-8f3d-4d48-a0f5-d50f0190e862",
+      "references": [
+        {
+          "kind": "record",
+          "number": 22
+        }
+      ],
+      "archive_filename": "4d9adeb3-8f3d-4d48-a0f5-d50f0190e862.png",
+      "bytes": 52520,
+      "sha256": "ca5463c716dcc3750c483d45b00c5c44dc85927ea9e7b823d81af73534697eda",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "4dc352d2-c2fa-4247-a5f7-46c3e149d3c9",
+      "name": "callout03.png",
+      "declared_size": 18728,
+      "source_url": "https://codeberg.org/attachments/4dc352d2-c2fa-4247-a5f7-46c3e149d3c9",
+      "references": [
+        {
+          "kind": "record",
+          "number": 186
+        }
+      ],
+      "archive_filename": "4dc352d2-c2fa-4247-a5f7-46c3e149d3c9.png",
+      "bytes": 18728,
+      "sha256": "94285e5ffdfd86c572fa55774312808cfa4043e0932c9c0f41f94288a347a2aa",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "52123747-53e4-4c5e-b505-4e32e7e33c91",
+      "name": "embedded collapsible-source.png",
+      "declared_size": 42411,
+      "source_url": "https://codeberg.org/attachments/52123747-53e4-4c5e-b505-4e32e7e33c91",
+      "references": [
+        {
+          "kind": "record",
+          "number": 187
+        }
+      ],
+      "archive_filename": "52123747-53e4-4c5e-b505-4e32e7e33c91.png",
+      "bytes": 42411,
+      "sha256": "6a8436b18ccee750b526d6626d80c29a48270b6c39f198bd4cf4fbe1671fe91c",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "52e63270-61bb-49bd-bec0-f565ece4ba76",
+      "name": "image.png",
+      "declared_size": 243979,
+      "source_url": "https://codeberg.org/attachments/52e63270-61bb-49bd-bec0-f565ece4ba76",
+      "references": [
+        {
+          "kind": "record",
+          "number": 12
+        }
+      ],
+      "archive_filename": "52e63270-61bb-49bd-bec0-f565ece4ba76.png",
+      "bytes": 243979,
+      "sha256": "44d85aa888a8978645961dd614f0f5ae5fa1aaec3174256800176af8c0e9bc8c",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "54e9b8e5-834f-4e67-9a80-7aa31032d8a2",
+      "name": "image.png",
+      "declared_size": 67009,
+      "source_url": "https://codeberg.org/attachments/54e9b8e5-834f-4e67-9a80-7aa31032d8a2",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 153
+        }
+      ],
+      "archive_filename": "54e9b8e5-834f-4e67-9a80-7aa31032d8a2.png",
+      "bytes": 67009,
+      "sha256": "5653531f723ecb56a5b57db067ff8c7557017b1e4028274cb066c4f9cd570a73",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "566d6f24-1c0b-4183-97be-c08af4b37c56",
+      "name": "image.png",
+      "declared_size": 81760,
+      "source_url": "https://codeberg.org/attachments/566d6f24-1c0b-4183-97be-c08af4b37c56",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 34
+        }
+      ],
+      "archive_filename": "566d6f24-1c0b-4183-97be-c08af4b37c56.png",
+      "bytes": 81760,
+      "sha256": "56240f963d633b7913a1f98c483e723cbfea234212741f94c1deb5d42626e1d6",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "5ec3a754-fecb-4eb7-a53b-46af8224ae52",
+      "name": "Screenshot_20260315_121907.png",
+      "declared_size": 52215,
+      "source_url": "https://codeberg.org/attachments/5ec3a754-fecb-4eb7-a53b-46af8224ae52",
+      "references": [
+        {
+          "kind": "record",
+          "number": 22
+        }
+      ],
+      "archive_filename": "5ec3a754-fecb-4eb7-a53b-46af8224ae52.png",
+      "bytes": 52215,
+      "sha256": "fe007b3ef01fd72e13e2a7249dbf7a26b719c1c6caa1a3b95139447a26c39f25",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "5f3f5e12-5f9f-4fac-883d-a6db9a63f4e9",
+      "name": "simplescreenrecorder-2026-07-13_08.15.14.mkv",
+      "declared_size": 164971,
+      "source_url": "https://codeberg.org/attachments/5f3f5e12-5f9f-4fac-883d-a6db9a63f4e9",
+      "references": [
+        {
+          "kind": "record",
+          "number": 213
+        }
+      ],
+      "archive_filename": "5f3f5e12-5f9f-4fac-883d-a6db9a63f4e9.mkv",
+      "bytes": 164971,
+      "sha256": "3b9bdb6ee0f13772e1e0a562a0534bbe3a01620e0d845c380807c3d1830bc5e8",
+      "content_type": "video/matroska"
+    },
+    {
+      "uuid": "65b3cc27-9b60-4da4-99b4-80874c60a9ba",
+      "name": "Gravando 2026-05-05 171026.mp4",
+      "declared_size": 811815,
+      "source_url": "https://codeberg.org/attachments/65b3cc27-9b60-4da4-99b4-80874c60a9ba",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 35
+        }
+      ],
+      "archive_filename": "65b3cc27-9b60-4da4-99b4-80874c60a9ba.mp4",
+      "bytes": 811815,
+      "sha256": "f28e3ce5b540ead9bc2c8861c65e193d4c531326315c0b744cd24af7ad88b7fd",
+      "content_type": "video/mp4"
+    },
+    {
+      "uuid": "68bcb435-ad3d-412b-9238-90c75dd6015c",
+      "name": "Screenshot 2026-06-05 at 5.32.34 pm.png",
+      "declared_size": 11429,
+      "source_url": "https://codeberg.org/attachments/68bcb435-ad3d-412b-9238-90c75dd6015c",
+      "references": [
+        {
+          "kind": "record",
+          "number": 78
+        }
+      ],
+      "archive_filename": "68bcb435-ad3d-412b-9238-90c75dd6015c.png",
+      "bytes": 11429,
+      "sha256": "349ab5d07342568da67109cdf46ee29d449725a823cf038ab7b8b7e80ebf41f7",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "68c608d7-fe52-48fc-9a84-6b853b092b6d",
+      "name": "tables-helix-notes.png",
+      "declared_size": 17632,
+      "source_url": "https://codeberg.org/attachments/68c608d7-fe52-48fc-9a84-6b853b092b6d",
+      "references": [
+        {
+          "kind": "record",
+          "number": 213
+        }
+      ],
+      "archive_filename": "68c608d7-fe52-48fc-9a84-6b853b092b6d.png",
+      "bytes": 17632,
+      "sha256": "6c59fe4afb717ec763558dd34048823d9b713c6aaf060b94698e7728c22ae16c",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "6ac07e13-ff70-43e2-bc02-4dbd56750390",
+      "name": "grafik.png",
+      "declared_size": 46893,
+      "source_url": "https://codeberg.org/attachments/6ac07e13-ff70-43e2-bc02-4dbd56750390",
+      "references": [
+        {
+          "kind": "record",
+          "number": 46
+        }
+      ],
+      "archive_filename": "6ac07e13-ff70-43e2-bc02-4dbd56750390.png",
+      "bytes": 46893,
+      "sha256": "8b172d6b508a5459778de7b325631b14ba87639df77a92549f6014b6439a72c0",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "6b6ba68a-d30d-4e66-9b19-40a724306e5d",
+      "name": "image.png",
+      "declared_size": 13136,
+      "source_url": "https://codeberg.org/attachments/6b6ba68a-d30d-4e66-9b19-40a724306e5d",
+      "references": [
+        {
+          "kind": "record",
+          "number": 33
+        }
+      ],
+      "archive_filename": "6b6ba68a-d30d-4e66-9b19-40a724306e5d.png",
+      "bytes": 13136,
+      "sha256": "33eeac238d51168581c3b383487b1f9951981ca36c925e6fd965165a61a4c5b6",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "6e213ef8-9ab1-4ff1-84ae-48c3f9e6449d",
+      "name": "image.png",
+      "declared_size": 140036,
+      "source_url": "https://codeberg.org/attachments/6e213ef8-9ab1-4ff1-84ae-48c3f9e6449d",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 83
+        }
+      ],
+      "archive_filename": "6e213ef8-9ab1-4ff1-84ae-48c3f9e6449d.png",
+      "bytes": 140036,
+      "sha256": "97acf226834b35fad743c4b0f542850627c287ddb00e17460f402ad9df3c87a2",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "6e657cd8-346b-45b3-b53a-c7ed59505865",
+      "name": "image.png",
+      "declared_size": 50717,
+      "source_url": "https://codeberg.org/attachments/6e657cd8-346b-45b3-b53a-c7ed59505865",
+      "references": [
+        {
+          "kind": "record",
+          "number": 197
+        }
+      ],
+      "archive_filename": "6e657cd8-346b-45b3-b53a-c7ed59505865.png",
+      "bytes": 50717,
+      "sha256": "453bf12245c441459d30dad22a8c49f17fb00dcf8c01eb51e9eb1556c3204576",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "72856574-2f7b-40d6-a9bb-38f5c50465ae",
+      "name": "image.png",
+      "declared_size": 40183,
+      "source_url": "https://codeberg.org/attachments/72856574-2f7b-40d6-a9bb-38f5c50465ae",
+      "references": [
+        {
+          "kind": "record",
+          "number": 63
+        }
+      ],
+      "archive_filename": "72856574-2f7b-40d6-a9bb-38f5c50465ae.png",
+      "bytes": 40183,
+      "sha256": "aedc6040bd511114d1abf462f2d2540095bc897eb81f71adb4dddaf76cf71378",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "75ff565d-25fc-4f72-b6e3-7e560ab4a87a",
+      "name": "image.png",
+      "declared_size": 181111,
+      "source_url": "https://codeberg.org/attachments/75ff565d-25fc-4f72-b6e3-7e560ab4a87a",
+      "references": [
+        {
+          "kind": "record",
+          "number": 73
+        }
+      ],
+      "archive_filename": "75ff565d-25fc-4f72-b6e3-7e560ab4a87a.png",
+      "bytes": 181111,
+      "sha256": "b9d13724bfe55e4f6a5ab5358f636634e14dabdeb2df9e611f8d89f98cdda2ea",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "7927a320-e6ab-477a-bfa7-e557b78dfc2b",
+      "name": "permissions_helix.jpg",
+      "declared_size": 116313,
+      "source_url": "https://codeberg.org/attachments/7927a320-e6ab-477a-bfa7-e557b78dfc2b",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 72
+        }
+      ],
+      "archive_filename": "7927a320-e6ab-477a-bfa7-e557b78dfc2b.jpg",
+      "bytes": 116313,
+      "sha256": "b570f2ca678a37b1f86b7473b19eef4ba3e1d65a3569a1e6c399040b2d92be43",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "7e34ca5b-89d3-4647-aaa8-2a49ac64ad2c",
+      "name": "image.png",
+      "declared_size": 191706,
+      "source_url": "https://codeberg.org/attachments/7e34ca5b-89d3-4647-aaa8-2a49ac64ad2c",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 63
+        }
+      ],
+      "archive_filename": "7e34ca5b-89d3-4647-aaa8-2a49ac64ad2c.png",
+      "bytes": 191706,
+      "sha256": "c5b06086ffde2010f0635f621dd56b307d6411e23e54b8c2ff792a7add135577",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "84ff5785-03d1-4a7c-82b8-964deeee6c89",
+      "name": "callout01.png",
+      "declared_size": 18783,
+      "source_url": "https://codeberg.org/attachments/84ff5785-03d1-4a7c-82b8-964deeee6c89",
+      "references": [
+        {
+          "kind": "record",
+          "number": 186
+        }
+      ],
+      "archive_filename": "84ff5785-03d1-4a7c-82b8-964deeee6c89.png",
+      "bytes": 18783,
+      "sha256": "b50630b6ac112fac6ba5850afd76410bf5dc79195759bd70fe6fc0ae25f4b3a3",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "8a3104cc-d18e-4f24-9578-aa1a78d06c8a",
+      "name": "image.png",
+      "declared_size": 69221,
+      "source_url": "https://codeberg.org/attachments/8a3104cc-d18e-4f24-9578-aa1a78d06c8a",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 138
+        }
+      ],
+      "archive_filename": "8a3104cc-d18e-4f24-9578-aa1a78d06c8a.png",
+      "bytes": 69221,
+      "sha256": "1f42f0f99ec6fb2831962620a7248aabd636a72708efa6a09e9d92499f2e2220",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "90a43e6b-6ec1-47e7-bdc8-4257d4c0b9ca",
+      "name": "helix button issue.jpeg",
+      "declared_size": 178981,
+      "source_url": "https://codeberg.org/attachments/90a43e6b-6ec1-47e7-bdc8-4257d4c0b9ca",
+      "references": [
+        {
+          "kind": "record",
+          "number": 67
+        }
+      ],
+      "archive_filename": "90a43e6b-6ec1-47e7-bdc8-4257d4c0b9ca.jpeg",
+      "bytes": 178981,
+      "sha256": "53d5f3edb90a3fd4a49d528b580569b0a4506196a8a2483315e00d4c2a2a0264",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "90f6923e-a85b-49e0-85fd-7249263da3d4",
+      "name": "image.png",
+      "declared_size": 113779,
+      "source_url": "https://codeberg.org/attachments/90f6923e-a85b-49e0-85fd-7249263da3d4",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 62
+        }
+      ],
+      "archive_filename": "90f6923e-a85b-49e0-85fd-7249263da3d4.png",
+      "bytes": 113779,
+      "sha256": "5de2835ee41ee37591f810b54c63cc25bc6047a77f38e13dc147def6b3012fd1",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "978112fc-c5c4-4c91-8206-b4b93902b813",
+      "name": "image.png",
+      "declared_size": 103162,
+      "source_url": "https://codeberg.org/attachments/978112fc-c5c4-4c91-8206-b4b93902b813",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 62
+        }
+      ],
+      "archive_filename": "978112fc-c5c4-4c91-8206-b4b93902b813.png",
+      "bytes": 103162,
+      "sha256": "65c236064266c1727b73f9a7e2bb042e84a8f17b997294c1f631ca1e668de1c8",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "9aec0f18-e0ae-4e7d-b145-984b5f5de5df",
+      "name": "helixnotes-menuslip.png",
+      "declared_size": 7913,
+      "source_url": "https://codeberg.org/attachments/9aec0f18-e0ae-4e7d-b145-984b5f5de5df",
+      "references": [
+        {
+          "kind": "record",
+          "number": 178
+        }
+      ],
+      "archive_filename": "9aec0f18-e0ae-4e7d-b145-984b5f5de5df.png",
+      "bytes": 7913,
+      "sha256": "ee770e8f39dba018ea456b387107c2cd2bffadfe5dbc37d300d277b9793e3c33",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "9d9baa6a-b599-4b54-9d25-e2ccc409dd66",
+      "name": "heading-contextmenu.png",
+      "declared_size": 183119,
+      "source_url": "https://codeberg.org/attachments/9d9baa6a-b599-4b54-9d25-e2ccc409dd66",
+      "references": [
+        {
+          "kind": "record",
+          "number": 113
+        }
+      ],
+      "archive_filename": "9d9baa6a-b599-4b54-9d25-e2ccc409dd66.png",
+      "bytes": 183119,
+      "sha256": "823a215b83c2ab0199a3ea13d3c175aaed977640f36f4372cbbcb4183b5658ff",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "9ec4445b-7859-45ca-aa92-8292ec38c53a",
+      "name": "Helix_issue_screen.jpg",
+      "declared_size": 218336,
+      "source_url": "https://codeberg.org/attachments/9ec4445b-7859-45ca-aa92-8292ec38c53a",
+      "references": [
+        {
+          "kind": "record",
+          "number": 72
+        }
+      ],
+      "archive_filename": "9ec4445b-7859-45ca-aa92-8292ec38c53a.jpg",
+      "bytes": 218336,
+      "sha256": "8cb18d8c091921f224b30062c60353a897646406bbde0d600ef6512890315b45",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "a1e50fba-26b7-4dcd-9d44-9938783c6bc5",
+      "name": "image.png",
+      "declared_size": 10520,
+      "source_url": "https://codeberg.org/attachments/a1e50fba-26b7-4dcd-9d44-9938783c6bc5",
+      "references": [
+        {
+          "kind": "record",
+          "number": 152
+        }
+      ],
+      "archive_filename": "a1e50fba-26b7-4dcd-9d44-9938783c6bc5.png",
+      "bytes": 10520,
+      "sha256": "302ddb06c6d751d3b2ce70def6faf8fc18e1cc2367bd6a8621853f2cdfcb98b7",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "a23b283f-143d-4e2d-94ff-5c0e110563c1",
+      "name": "recording_20260502_123932.mp4",
+      "declared_size": 319236,
+      "source_url": "https://codeberg.org/attachments/a23b283f-143d-4e2d-94ff-5c0e110563c1",
+      "references": [
+        {
+          "kind": "record",
+          "number": 51
+        }
+      ],
+      "archive_filename": "a23b283f-143d-4e2d-94ff-5c0e110563c1.mp4",
+      "bytes": 319236,
+      "sha256": "3fe68b458e431b282ce3d477aeb062b4ecd96bc42976898eaf3c886a60483456",
+      "content_type": "video/mp4"
+    },
+    {
+      "uuid": "a6c707ae-b3df-4638-8edd-0b6cfb0b3617",
+      "name": "Screenshot 2026-06-03 at 1.49.33 pm.png",
+      "declared_size": 201936,
+      "source_url": "https://codeberg.org/attachments/a6c707ae-b3df-4638-8edd-0b6cfb0b3617",
+      "references": [
+        {
+          "kind": "record",
+          "number": 74
+        }
+      ],
+      "archive_filename": "a6c707ae-b3df-4638-8edd-0b6cfb0b3617.png",
+      "bytes": 201936,
+      "sha256": "98278c389b7f7d41d1dbe124159e089f5c9093a56e4b437c7ebdc1c450e6fe33",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "a82f138a-14d4-4050-accc-7c3b2855fef1",
+      "name": "title-helix-notes.png",
+      "declared_size": 10300,
+      "source_url": "https://codeberg.org/attachments/a82f138a-14d4-4050-accc-7c3b2855fef1",
+      "references": [
+        {
+          "kind": "record",
+          "number": 213
+        }
+      ],
+      "archive_filename": "a82f138a-14d4-4050-accc-7c3b2855fef1.png",
+      "bytes": 10300,
+      "sha256": "efb81f68694b13a493c29c03a533a1ec4f8ebc79d57c2443f691a51232a8fe63",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "ad0ce2d6-4520-427e-b308-558aea2dbac9",
+      "name": "helix button issue.jpeg",
+      "declared_size": 157187,
+      "source_url": "https://codeberg.org/attachments/ad0ce2d6-4520-427e-b308-558aea2dbac9",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 67
+        }
+      ],
+      "archive_filename": "ad0ce2d6-4520-427e-b308-558aea2dbac9.jpeg",
+      "bytes": 157187,
+      "sha256": "5daca029848a6107a7e6cf05c154fa0324ce28ca5ffcd403dd6740065abef407",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "ad800de4-e4c9-4b22-8d1f-a160df3174ec",
+      "name": "Captura de Tela 2026-04-07 às 17.50.19.png",
+      "declared_size": 8032,
+      "source_url": "https://codeberg.org/attachments/ad800de4-e4c9-4b22-8d1f-a160df3174ec",
+      "references": [
+        {
+          "kind": "record",
+          "number": 43
+        }
+      ],
+      "archive_filename": "ad800de4-e4c9-4b22-8d1f-a160df3174ec.png",
+      "bytes": 8032,
+      "sha256": "f119b407d08edfea7d46ec4b5814ba462f920f8c881f9d3422d442edea469a73",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "b173a6b0-82d0-4234-b69b-5b9e04820218",
+      "name": "Screenshot_20260315_121923.png",
+      "declared_size": 57193,
+      "source_url": "https://codeberg.org/attachments/b173a6b0-82d0-4234-b69b-5b9e04820218",
+      "references": [
+        {
+          "kind": "record",
+          "number": 22
+        }
+      ],
+      "archive_filename": "b173a6b0-82d0-4234-b69b-5b9e04820218.png",
+      "bytes": 57193,
+      "sha256": "0ba49a8ae339927693ec91b72461d2f8815ceae4e4dc0327f4da0ea144876428",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "b22fea1d-7c71-45fb-9b1b-d9bd9f2d99e5",
+      "name": "html-tags.png",
+      "declared_size": 27930,
+      "source_url": "https://codeberg.org/attachments/b22fea1d-7c71-45fb-9b1b-d9bd9f2d99e5",
+      "references": [
+        {
+          "kind": "record",
+          "number": 185
+        }
+      ],
+      "archive_filename": "b22fea1d-7c71-45fb-9b1b-d9bd9f2d99e5.png",
+      "bytes": 27930,
+      "sha256": "be17b134961429879c60a3696d200d99622daa7f491b823738d157a3dfe14de4",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "b349a3bd-5aae-4d41-86ce-a67d436f533e",
+      "name": "image.png",
+      "declared_size": 126523,
+      "source_url": "https://codeberg.org/attachments/b349a3bd-5aae-4d41-86ce-a67d436f533e",
+      "references": [
+        {
+          "kind": "record",
+          "number": 1
+        }
+      ],
+      "archive_filename": "b349a3bd-5aae-4d41-86ce-a67d436f533e.png",
+      "bytes": 126523,
+      "sha256": "45e0effb7c96a464470aa86aaab7fd67d4163d179ce02464d1c53224dfec51fb",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "b677a548-db98-471b-83a1-c685a05dd51e",
+      "name": "image.png",
+      "declared_size": 91209,
+      "source_url": "https://codeberg.org/attachments/b677a548-db98-471b-83a1-c685a05dd51e",
+      "references": [
+        {
+          "kind": "record",
+          "number": 218
+        }
+      ],
+      "archive_filename": "b677a548-db98-471b-83a1-c685a05dd51e.png",
+      "bytes": 91209,
+      "sha256": "ae74845d15468e45dce9ec3662b0dcca818c978c6ed732cad43fe5b1daf3924f",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "b7c593ef-6ee7-4049-86d3-8a10cc3e7323",
+      "name": "image.png",
+      "declared_size": 14289,
+      "source_url": "https://codeberg.org/attachments/b7c593ef-6ee7-4049-86d3-8a10cc3e7323",
+      "references": [
+        {
+          "kind": "record",
+          "number": 83
+        }
+      ],
+      "archive_filename": "b7c593ef-6ee7-4049-86d3-8a10cc3e7323.png",
+      "bytes": 14289,
+      "sha256": "d0461d0fdf60ddab23e6a34999a4890b6ff0566d8d08fb6fef1bd255aa34199a",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "bcd7119e-60ff-4051-b4ce-d5126ca5cf06",
+      "name": "Screenshot 2026-06-05 at 5.32.56 pm.png",
+      "declared_size": 10946,
+      "source_url": "https://codeberg.org/attachments/bcd7119e-60ff-4051-b4ce-d5126ca5cf06",
+      "references": [
+        {
+          "kind": "record",
+          "number": 78
+        }
+      ],
+      "archive_filename": "bcd7119e-60ff-4051-b4ce-d5126ca5cf06.png",
+      "bytes": 10946,
+      "sha256": "5a221bc391036fed90727d641166a47da0ab58011ff66f1c5d01f4152bc18087",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "bd79b9e1-4652-490c-b839-70b236e6c17a",
+      "name": "image.png",
+      "declared_size": 137735,
+      "source_url": "https://codeberg.org/attachments/bd79b9e1-4652-490c-b839-70b236e6c17a",
+      "references": [
+        {
+          "kind": "record",
+          "number": 197
+        }
+      ],
+      "archive_filename": "bd79b9e1-4652-490c-b839-70b236e6c17a.png",
+      "bytes": 137735,
+      "sha256": "bd87e4348175ad6a723ee574958d2db24a6689294999749294e2823c96a1bce8",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "c35b2ed9-f003-4b75-8f52-5fa18cb0d31d",
+      "name": "image.png",
+      "declared_size": 14597,
+      "source_url": "https://codeberg.org/attachments/c35b2ed9-f003-4b75-8f52-5fa18cb0d31d",
+      "references": [
+        {
+          "kind": "record",
+          "number": 174
+        }
+      ],
+      "archive_filename": "c35b2ed9-f003-4b75-8f52-5fa18cb0d31d.png",
+      "bytes": 14597,
+      "sha256": "197f078b4b4ccc93cdcddafbc8e25dd8259ffe117151d02fe893c26b99e541b3",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "c72a6915-97ed-4be1-9f14-7b8c5073de60",
+      "name": "Screenrecorder-2026-06-24-23-33-47-826.mp4",
+      "declared_size": 3034893,
+      "source_url": "https://codeberg.org/attachments/c72a6915-97ed-4be1-9f14-7b8c5073de60",
+      "references": [
+        {
+          "kind": "record",
+          "number": 168
+        }
+      ],
+      "archive_filename": "c72a6915-97ed-4be1-9f14-7b8c5073de60.mp4",
+      "bytes": 3034893,
+      "sha256": "65865c3f0731ceee2298063c86c45645f217a0e1da1709628a6a9bbd315ada5f",
+      "content_type": "video/mp4"
+    },
+    {
+      "uuid": "ceb3d435-5f23-4b43-8cca-c4bb58be4ee1",
+      "name": "image.png",
+      "declared_size": 528364,
+      "source_url": "https://codeberg.org/attachments/ceb3d435-5f23-4b43-8cca-c4bb58be4ee1",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 75
+        }
+      ],
+      "archive_filename": "ceb3d435-5f23-4b43-8cca-c4bb58be4ee1.png",
+      "bytes": 528364,
+      "sha256": "3e430e0a036fd4b4f091d8b5413b386fbf9ccab571ace0adc6fa350f4443fe52",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "d0daafdd-9e69-438c-bb89-9c41222a8dd8",
+      "name": "quick-access.png",
+      "declared_size": 27898,
+      "source_url": "https://codeberg.org/attachments/d0daafdd-9e69-438c-bb89-9c41222a8dd8",
+      "references": [
+        {
+          "kind": "record",
+          "number": 188
+        }
+      ],
+      "archive_filename": "d0daafdd-9e69-438c-bb89-9c41222a8dd8.png",
+      "bytes": 27898,
+      "sha256": "de4aeb995b3b373adaae9ba7af5552b787619f575948a09a2342678f81305291",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "d64c8874-2f82-4b32-b23b-d79d3bf96d65",
+      "name": "Font Size - Small Screenshot 2026-06-27 at 21.08.24.png",
+      "declared_size": 947961,
+      "source_url": "https://codeberg.org/attachments/d64c8874-2f82-4b32-b23b-d79d3bf96d65",
+      "references": [
+        {
+          "kind": "record",
+          "number": 181
+        }
+      ],
+      "archive_filename": "d64c8874-2f82-4b32-b23b-d79d3bf96d65.png",
+      "bytes": 947961,
+      "sha256": "5a758d2ebc58c15f5b56ac8f4c80b51427e4d45829d5124dee445eba224accdb",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "da053180-7938-4a7b-a92d-7db5319f05e4",
+      "name": "Screenshot_20260625_125713_Settings.jpg",
+      "declared_size": 302005,
+      "source_url": "https://codeberg.org/attachments/da053180-7938-4a7b-a92d-7db5319f05e4",
+      "references": [
+        {
+          "kind": "record",
+          "number": 171
+        }
+      ],
+      "archive_filename": "da053180-7938-4a7b-a92d-7db5319f05e4.jpg",
+      "bytes": 302005,
+      "sha256": "8f72b6aed049b27569eb76facc505e43957a7cd4e8d86228f5855b807edde161",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "dab691bd-edbf-4be0-b9fa-27bc243bdd54",
+      "name": "image.png",
+      "declared_size": 97874,
+      "source_url": "https://codeberg.org/attachments/dab691bd-edbf-4be0-b9fa-27bc243bdd54",
+      "references": [
+        {
+          "kind": "comment",
+          "number": 34
+        }
+      ],
+      "archive_filename": "dab691bd-edbf-4be0-b9fa-27bc243bdd54.png",
+      "bytes": 97874,
+      "sha256": "3871c855e39962153e01ce4d6424e23dbeb44d6bb4473c3dee9f5dbee61ae458",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "e0b7d4d2-21c4-48d0-aa75-c6d5ac68dab5",
+      "name": "Screenshot_20260625_125732_Permission controller.jpg",
+      "declared_size": 101458,
+      "source_url": "https://codeberg.org/attachments/e0b7d4d2-21c4-48d0-aa75-c6d5ac68dab5",
+      "references": [
+        {
+          "kind": "record",
+          "number": 171
+        }
+      ],
+      "archive_filename": "e0b7d4d2-21c4-48d0-aa75-c6d5ac68dab5.jpg",
+      "bytes": 101458,
+      "sha256": "48d9b3949956ff36aa3cee8f7a80a7eba0e2b4641aae13473b9d94881cbf4934",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "e13709d7-83cf-4e11-8637-813281f5eb7f",
+      "name": "image.png",
+      "declared_size": 16260,
+      "source_url": "https://codeberg.org/attachments/e13709d7-83cf-4e11-8637-813281f5eb7f",
+      "references": [
+        {
+          "kind": "record",
+          "number": 36
+        }
+      ],
+      "archive_filename": "e13709d7-83cf-4e11-8637-813281f5eb7f.png",
+      "bytes": 16260,
+      "sha256": "98ec1505c2402aa75e50911e97ee85deda677a17f447d4ee4c2d56302ea23f02",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "e1fa278e-7b97-4a9a-94a6-56ce9a29337b",
+      "name": "before (source editor).png",
+      "declared_size": 13571,
+      "source_url": "https://codeberg.org/attachments/e1fa278e-7b97-4a9a-94a6-56ce9a29337b",
+      "references": [
+        {
+          "kind": "record",
+          "number": 8
+        }
+      ],
+      "archive_filename": "e1fa278e-7b97-4a9a-94a6-56ce9a29337b.png",
+      "bytes": 13571,
+      "sha256": "3525b6d1acac4879a67a1297002491f2bcdaee6ecfea1f96c298ace588ccdfd7",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "ebc47d8c-43a9-4774-868d-5eb1ce42a8d2",
+      "name": "image.png",
+      "declared_size": 4577,
+      "source_url": "https://codeberg.org/attachments/ebc47d8c-43a9-4774-868d-5eb1ce42a8d2",
+      "references": [
+        {
+          "kind": "record",
+          "number": 32
+        }
+      ],
+      "archive_filename": "ebc47d8c-43a9-4774-868d-5eb1ce42a8d2.png",
+      "bytes": 4577,
+      "sha256": "a5dc46e470c9e15a1f52d5dca0b6d1d70725abb7401ce3b994c599efd2875806",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "ed8e911f-c7ad-484b-98f9-2ebf9d321033",
+      "name": "Phone_info.jpg",
+      "declared_size": 327230,
+      "source_url": "https://codeberg.org/attachments/ed8e911f-c7ad-484b-98f9-2ebf9d321033",
+      "references": [
+        {
+          "kind": "record",
+          "number": 72
+        }
+      ],
+      "archive_filename": "ed8e911f-c7ad-484b-98f9-2ebf9d321033.jpg",
+      "bytes": 327230,
+      "sha256": "706efb8ad1677d0633c83d3ec9784df67da68cafc7bcec780d2b41d50a2ff1f4",
+      "content_type": "image/jpeg"
+    },
+    {
+      "uuid": "f2c2753e-443e-496d-b44e-91a2fb7862b0",
+      "name": "image.png",
+      "declared_size": 3304,
+      "source_url": "https://codeberg.org/attachments/f2c2753e-443e-496d-b44e-91a2fb7862b0",
+      "references": [
+        {
+          "kind": "record",
+          "number": 32
+        }
+      ],
+      "archive_filename": "f2c2753e-443e-496d-b44e-91a2fb7862b0.png",
+      "bytes": 3304,
+      "sha256": "fa83d11f0e65c1008afff88a6db5a0073ce1583f2a19db82247eb63f0b02264c",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "f308a5a7-9fc4-4822-99d4-92edb5275524",
+      "name": "New Project.png",
+      "declared_size": 168075,
+      "source_url": "https://codeberg.org/attachments/f308a5a7-9fc4-4822-99d4-92edb5275524",
+      "references": [
+        {
+          "kind": "record",
+          "number": 12
+        }
+      ],
+      "archive_filename": "f308a5a7-9fc4-4822-99d4-92edb5275524.png",
+      "bytes": 168075,
+      "sha256": "5ae8c7c33ebee93e98ed6c7fb46c0b172ab2561ac5790b62141eb6324e984cee",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "f48bf3fa-c05a-40b5-8ca3-287a735e9a1c",
+      "name": "after(1 - view mode).png",
+      "declared_size": 6678,
+      "source_url": "https://codeberg.org/attachments/f48bf3fa-c05a-40b5-8ca3-287a735e9a1c",
+      "references": [
+        {
+          "kind": "record",
+          "number": 8
+        }
+      ],
+      "archive_filename": "f48bf3fa-c05a-40b5-8ca3-287a735e9a1c.png",
+      "bytes": 6678,
+      "sha256": "c0580fd68b38f588cfbc725d9d68bb3d78b610a2248758b5670b55723e582def",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "f84724f8-7c72-4744-83e3-36b2db13ccf2",
+      "name": "Bildschirmfoto 2026-06-25 um 14.48.25.png",
+      "declared_size": 29062,
+      "source_url": "https://codeberg.org/attachments/f84724f8-7c72-4744-83e3-36b2db13ccf2",
+      "references": [
+        {
+          "kind": "record",
+          "number": 169
+        }
+      ],
+      "archive_filename": "f84724f8-7c72-4744-83e3-36b2db13ccf2.png",
+      "bytes": 29062,
+      "sha256": "75fc2d8bffccb11bb539a0248d02cbc52e1ba4de5d9ea2d6dd47879ddfcf9ba6",
+      "content_type": "image/png"
+    },
+    {
+      "uuid": "f8a34f69-c592-400c-8931-44c6487f0af2",
+      "name": "helix.png",
+      "declared_size": 17451,
+      "source_url": "https://codeberg.org/attachments/f8a34f69-c592-400c-8931-44c6487f0af2",
+      "references": [
+        {
+          "kind": "record",
+          "number": 16
+        }
+      ],
+      "archive_filename": "f8a34f69-c592-400c-8931-44c6487f0af2.png",
+      "bytes": 17451,
+      "sha256": "9adb4c7bc7af8873b9880887fe94e5bfceeea83a7b7772b4c072c212f4d4d14f",
+      "content_type": "image/png"
+    }
+  ]
+}
