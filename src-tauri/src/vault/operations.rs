@@ -21,11 +21,81 @@ fn canonicalize_path(path: &Path, label: &str) -> Result<PathBuf, String> {
     fs::canonicalize(path).map_err(|error| format!("Invalid {label}: {error}"))
 }
 
+/// Whether Windows would resolve this path over the network: `\\host\share\..`, `//host/share/..`
+/// or the verbatim `\\?\UNC\host\..`. Merely examining such a path (does it exist, what is its
+/// real path) makes Windows contact the host and offer it the user's login, so a path taken from
+/// note content must be judged by its text before the filesystem is asked anything.
+pub(crate) fn is_network_path(path: &str) -> bool {
+    let normalized = path.replace('\\', "/");
+    match normalized
+        .strip_prefix("//?/")
+        .or_else(|| normalized.strip_prefix("//./"))
+    {
+        Some(rest) => rest
+            .get(..4)
+            .is_some_and(|prefix| prefix.eq_ignore_ascii_case("unc/")),
+        None => normalized.starts_with("//"),
+    }
+}
+
+/// `//host/share/folder` in one spelling: forward slashes, no verbatim prefix, lower case.
+fn network_path_key(path: &str) -> String {
+    let normalized = path.replace('\\', "/");
+    let rest = match normalized.get(..8) {
+        Some(prefix)
+            if prefix.eq_ignore_ascii_case("//?/unc/")
+                || prefix.eq_ignore_ascii_case("//./unc/") =>
+        {
+            format!("//{}", &normalized[8..])
+        }
+        _ => normalized,
+    };
+    rest.trim_end_matches('/').to_lowercase()
+}
+
+/// Whether a network path lies, by its text alone, inside one of the folders the user already
+/// works in (a vault on a share, or a folder they opened a note from).
+pub(crate) fn network_path_within(path: &str, roots: &[String]) -> bool {
+    let key = network_path_key(path);
+    if key.split('/').any(|segment| segment == "..") {
+        return false;
+    }
+    roots
+        .iter()
+        .filter(|root| is_network_path(root))
+        .any(|root| {
+            let root = network_path_key(root);
+            key == root
+                || key
+                    .strip_prefix(&root)
+                    .is_some_and(|rest| rest.starts_with('/'))
+        })
+}
+
+/// Refuses a network path outside the known folders before any filesystem call. Only Windows
+/// reads these spellings as network paths; elsewhere `//x/y` is an ordinary local path.
+pub(crate) fn refuse_foreign_network_path(path: &Path, roots: &[String]) -> Result<(), String> {
+    refuse_foreign_network_path_on(cfg!(windows), path, roots)
+}
+
+fn refuse_foreign_network_path_on(
+    windows: bool,
+    path: &Path,
+    roots: &[String],
+) -> Result<(), String> {
+    let text = path.to_string_lossy();
+    if windows && is_network_path(&text) && !network_path_within(&text, roots) {
+        return Err("Network paths outside the vault are not opened".to_string());
+    }
+    Ok(())
+}
+
 fn ensure_vault_content_path(
     vault_path: &str,
     requested_path: &Path,
     allow_root: bool,
 ) -> Result<PathBuf, String> {
+    refuse_foreign_network_path(requested_path, &[vault_path.to_string()])?;
     let vault = canonicalize_path(Path::new(vault_path), "vault path")?;
     let requested = canonicalize_path(requested_path, "vault item path")?;
     let metadata = vault.join(".helixnotes");
@@ -87,6 +157,7 @@ fn ensure_notebook_path(vault_path: &str, requested_path: &Path) -> Result<PathB
 }
 
 fn ensure_trash_entry(vault_path: &str, requested_path: &Path) -> Result<PathBuf, String> {
+    refuse_foreign_network_path(requested_path, &[vault_path.to_string()])?;
     let trash = canonicalize_path(&helixnotes_dir(vault_path).join("trash"), "trash path")?;
     let requested = canonicalize_path(requested_path, "trash item path")?;
     if requested == trash || !requested.starts_with(&trash) {
@@ -2477,6 +2548,79 @@ pub fn sanitize_filename(name: &str) -> String {
         .collect::<String>()
         .trim()
         .to_string()
+}
+
+#[cfg(test)]
+mod network_path_tests {
+    use super::*;
+
+    #[test]
+    fn network_paths_are_recognized_by_their_text() {
+        for path in [
+            r"\\host\share\r.pdf",
+            "//host/share/r.pdf",
+            r"\\?\UNC\host\share\r.pdf",
+            r"\\?\unc\host\share",
+            "//?/UNC/host/share",
+            r"\/host\share",
+        ] {
+            assert!(is_network_path(path), "{path}");
+        }
+        for path in [
+            r"C:\Users\me\note.md",
+            "C:/Users/me/note.md",
+            r"\\?\C:\Users\me\note.md",
+            r"\\.\C:\x",
+            "/home/me/note.md",
+            "relative/note.md",
+            r"folder\note.md",
+            "",
+        ] {
+            assert!(!is_network_path(path), "{path}");
+        }
+    }
+
+    #[test]
+    fn only_network_paths_inside_known_folders_pass_on_windows() {
+        let roots = vec![
+            r"\\nas\notes\Vault".to_string(),
+            r"\\?\UNC\files\home\me\opened".to_string(),
+            r"C:\Users\me\Vault".to_string(),
+        ];
+        let check = |path: &str| refuse_foreign_network_path_on(true, Path::new(path), &roots);
+        // Inside a vault or an opened folder, in any spelling.
+        for path in [
+            r"\\nas\notes\Vault\note.md",
+            "//NAS/notes/vault/sub/note.md",
+            r"\\?\UNC\nas\notes\Vault\.helixnotes\attachments\a.png",
+            r"\\files\home\me\opened\note.md",
+            r"\\nas\notes\Vault",
+        ] {
+            assert!(check(path).is_ok(), "{path}");
+        }
+        // Another host, another share, a sibling folder, or a way back out.
+        for path in [
+            r"\\evil\share\r.pdf",
+            "//evil/share/r.pdf",
+            r"\\nas\other\x.md",
+            r"\\nas\notes\Vault2\x.md",
+            r"\\nas\notes\Vault\..\..\other\x.md",
+            r"\\?\UNC\evil\share\x.md",
+        ] {
+            assert!(check(path).is_err(), "{path}");
+        }
+        // Local paths are not this check's business, and a local vault grants no network folder.
+        assert!(check(r"C:\Windows\system.ini").is_ok());
+        assert!(check("relative/x.md").is_ok());
+        assert!(refuse_foreign_network_path_on(
+            true,
+            Path::new(r"\\nas\x"),
+            &[r"C:\nas".to_string()]
+        )
+        .is_err());
+        // Elsewhere `//x/y` is an ordinary local path and nothing is refused.
+        assert!(refuse_foreign_network_path_on(false, Path::new("//home/me/x.md"), &[]).is_ok());
+    }
 }
 
 #[cfg(test)]

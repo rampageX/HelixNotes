@@ -52,13 +52,41 @@ export function noteAssetRoot(notePath: string | null, activeVault: string | nul
 	return [...vaults].filter(root => isPathInDirectory(notePath, root)).sort((a, b) => b.length - a.length)[0] ?? null;
 }
 
+/**
+ * Whether Windows would resolve this path over the network: `\\host\share`, `//host/share` or the
+ * verbatim `\\?\UNC\host`. Merely loading or examining such a path makes Windows contact the host
+ * and offer it the user's login, so a path from note content is judged by its text first.
+ */
+export function isNetworkPath(path: string): boolean {
+	const normalized = path.replace(/\\/g, '/');
+	const verbatim = /^\/\/[?.]\/(.*)$/.exec(normalized);
+	return verbatim ? /^unc\//i.test(verbatim[1]) : normalized.startsWith('//');
+}
+
+function networkPathKey(path: string): string {
+	return path.replace(/\\/g, '/').replace(/^\/\/[?.]\/unc\//i, '//').replace(/\/+$/, '').toLowerCase();
+}
+
+/** Whether a network path lies, by its text alone, inside one of the given folders. */
+export function networkPathWithin(path: string, roots: readonly (string | null | undefined)[]): boolean {
+	const key = networkPathKey(path);
+	if (key.split('/').includes('..')) return false;
+	return roots.some((root) => {
+		if (!root || !isNetworkPath(root)) return false;
+		const rootKey = networkPathKey(root);
+		return key === rootKey || key.startsWith(rootKey + '/');
+	});
+}
+
+const windowsHost = typeof navigator !== 'undefined' && /windows nt/i.test(navigator.userAgent);
+
 /** Decode only the URI path, keeping query/fragment data out of filesystem paths. */
-export function resolveFileReference(source: string, notePath: string | null, vaultRoot: string | null): { path: string; suffix: string } {
+export function resolveFileReference(source: string, notePath: string | null, vaultRoot: string | null, windows = windowsHost): { path: string; suffix: string } {
 	const boundary = source.search(/[?#]/);
 	const encoded = boundary < 0 ? source : source.slice(0, boundary);
 	let path: string;
 	try { path = decodeURIComponent(encoded); } catch { path = encoded; }
-	return { path: resolveVaultFilePath(path, notePath, vaultRoot), suffix: boundary < 0 ? '' : source.slice(boundary) };
+	return { path: resolveVaultFilePath(path, notePath, vaultRoot, windows), suffix: boundary < 0 ? '' : source.slice(boundary) };
 }
 
 /** Percent-encode each path segment for a Markdown destination; a Windows drive prefix stays literal. */
@@ -69,12 +97,21 @@ export function encodeMarkdownPath(path: string): string {
 		.replace(/[!'()*]/g, character => `%${character.charCodeAt(0).toString(16).toUpperCase()}`)).join('/');
 }
 
+/**
+ * The local file a reference in a note points at. On Windows a network path outside the vault and
+ * the note's own folder resolves to '' (no file), so nothing downstream touches it.
+ */
 export function resolveVaultFilePath(
 	targetPath: string,
 	notePath: string | null,
 	vaultRoot: string | null,
+	windows = windowsHost,
 ): string {
 	const target = normalizeLocalAssetPath(targetPath);
+	if (windows && isNetworkPath(target)) {
+		const noteFolder = notePath ? notePath.replace(/\\/g, '/').replace(/\/[^/]*$/, '') : null;
+		if (!networkPathWithin(target, [vaultRoot, noteFolder])) return '';
+	}
 	if (target.startsWith('/') || /^[A-Za-z]:\//.test(target)) return target;
 
 	const root = vaultRoot?.replace(/\\/g, '/').replace(/\/$/, '') ?? '';

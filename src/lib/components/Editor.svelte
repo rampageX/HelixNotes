@@ -3349,6 +3349,9 @@
 			return convertFileSrc(src, 'imgproxy');
 		}
 		const local = resolveFileReference(src, $activeNotePath, currentNoteAssetRoot());
+		// A network path outside the vault is never loaded as a file (Windows). Written as
+		// `//host/image.png` it is a web address without its scheme; anything else shows no image.
+		if (!local.path) return /^\/\/[^/\\?.]/.test(src) ? convertFileSrc('https:' + src, 'imgproxy') : '';
 		return convertFileSrc(normalizePath(local.path)) + local.suffix;
 	}
 

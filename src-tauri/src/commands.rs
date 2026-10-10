@@ -3157,7 +3157,49 @@ fn active_vault_path<R: Runtime>(app: &AppHandle<R>) -> Result<PathBuf, String> 
         .ok_or_else(|| "No active vault".to_string())
 }
 
+/// Folders the user already works in: every configured vault and every folder granted through a
+/// file dialog or by opening a note from outside a vault. Used to judge network paths by their text.
+fn known_roots<R: Runtime>(app: &AppHandle<R>) -> Vec<String> {
+    let mut roots: Vec<String> = app
+        .try_state::<AppState>()
+        .and_then(|state| {
+            state.config.lock().ok().map(|config| {
+                config
+                    .vaults
+                    .iter()
+                    .map(|vault| vault.path.clone())
+                    .collect()
+            })
+        })
+        .unwrap_or_default();
+    for pattern in app.fs_scope().allowed_patterns() {
+        // Scope entries are glob patterns: `folder`, `folder/*` and `folder/**`, with glob
+        // characters in the folder name written as one-character classes.
+        let text = pattern
+            .as_str()
+            .replace("[[]", "[")
+            .replace("[]]", "]")
+            .replace("[*]", "*")
+            .replace("[?]", "?");
+        let folder = text.trim_end_matches(['*', '/', '\\']);
+        if !folder.is_empty() {
+            roots.push(folder.to_string());
+        }
+    }
+    roots
+}
+
+fn refuse_foreign_network_path<R: Runtime>(app: &AppHandle<R>, path: &Path) -> Result<(), String> {
+    if cfg!(windows) && crate::vault::operations::is_network_path(&path.to_string_lossy()) {
+        return crate::vault::operations::refuse_foreign_network_path(path, &known_roots(app));
+    }
+    Ok(())
+}
+
 fn path_is_in_active_vault<R: Runtime>(app: &AppHandle<R>, path: &Path) -> bool {
+    if refuse_foreign_network_path(app, path).is_err() {
+        return false;
+    }
     let Ok(vault) = active_vault_path(app)
         .and_then(|path| std::fs::canonicalize(path).map_err(|error| error.to_string()))
     else {
@@ -3173,6 +3215,7 @@ fn path_is_in_active_vault<R: Runtime>(app: &AppHandle<R>, path: &Path) -> bool 
 }
 
 fn ensure_scoped_path<R: Runtime>(app: &AppHandle<R>, path: &Path) -> Result<(), String> {
+    refuse_foreign_network_path(app, path)?;
     if app.fs_scope().is_allowed(path) {
         Ok(())
     } else {
@@ -3181,6 +3224,7 @@ fn ensure_scoped_path<R: Runtime>(app: &AppHandle<R>, path: &Path) -> Result<(),
 }
 
 fn ensure_readable_path<R: Runtime>(app: &AppHandle<R>, path: &Path) -> Result<(), String> {
+    refuse_foreign_network_path(app, path)?;
     if path.is_file() && (path_is_in_active_vault(app, path) || app.fs_scope().is_allowed(path)) {
         Ok(())
     } else {
@@ -3189,6 +3233,7 @@ fn ensure_readable_path<R: Runtime>(app: &AppHandle<R>, path: &Path) -> Result<(
 }
 
 fn ensure_writable_path<R: Runtime>(app: &AppHandle<R>, path: &Path) -> Result<(), String> {
+    refuse_foreign_network_path(app, path)?;
     if path_is_in_active_vault(app, path) || app.fs_scope().is_allowed(path) {
         Ok(())
     } else {

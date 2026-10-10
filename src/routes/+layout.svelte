@@ -93,6 +93,12 @@
 			const note = get(activeNotePath);
 			const root = noteAssetRoot(note, config?.active_vault ?? null, config?.vaults.map(vault => vault.path) ?? []);
 			const absPath = resolveFileReference(href, note, root).path;
+			if (!absPath) {
+				// A network path outside the vault is not opened as a file (Windows). Written as
+				// `//host/page` it is a web address without its scheme.
+				if (/^\/\/[^/\\?.]/.test(href)) openUrl('https:' + href).catch((err) => console.error('Failed to open URL:', err));
+				return;
+			}
 			// Internal .md note link - navigate within the app
 			if (absPath.endsWith('.md')) {
 				window.dispatchEvent(new CustomEvent('helixnotes-open-note', { detail: absPath }));
