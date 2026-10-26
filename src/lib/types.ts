@@ -118,6 +118,7 @@ export interface AppConfig {
   toolbar_layout: ToolbarLayout | null;
   font_family: string | null;
   line_height: number | null;
+  paragraph_spacing: number | null;
   ui_scale: number | null;
   content_width: number | null;
   compact_notes: boolean;

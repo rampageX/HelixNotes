@@ -101,6 +101,10 @@ export async function setLineHeight(height: number): Promise<void> {
   return invoke("set_line_height", { height });
 }
 
+export async function setParagraphSpacing(spacing: number): Promise<void> {
+  return invoke("set_paragraph_spacing", { spacing });
+}
+
 export async function setUiScale(scale: number): Promise<void> {
   return invoke("set_ui_scale", { scale });
 }
