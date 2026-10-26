@@ -176,6 +176,7 @@ pub fn run() {
             commands::set_toolbar_layout,
             commands::set_font_family,
             commands::set_line_height,
+            commands::set_paragraph_spacing,
             commands::set_ui_scale,
             commands::set_content_width,
             commands::get_notebooks,

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { showSettings, syncState, theme, resolvedTheme, appConfig, platformIsMobile, activeVaultConfig, updateAvailable as globalUpdateAvailable, updateObj as globalUpdateObj, installType, settingsTab, vaultReady, androidApkUrl, checkForUpdateMobile, notebookSortMode, isManagedInstall, customThemes } from '$lib/stores/app';
-	import { setTheme, setSystemThemes, setAccentColor, setFontSize, setScrollToChangeFontSize, setFontFamily, setLineHeight, setUiScale, setContentWidth, setGeneralSettings, importObsidian, createBackup, listBackups, restoreBackup, deleteBackup, setBackupSettings, setAiSettings, testAiConnection, setSyncSettings, testSyncConnection, syncNow, saveCustomTheme, deleteCustomTheme, exportCustomTheme, importCustomThemes, getVaultStats, findOrphanedAttachments, trashOrphanedAttachments } from '$lib/api';
+	import { setTheme, setSystemThemes, setAccentColor, setFontSize, setScrollToChangeFontSize, setFontFamily, setLineHeight, setParagraphSpacing, setUiScale, setContentWidth, setGeneralSettings, importObsidian, createBackup, listBackups, restoreBackup, deleteBackup, setBackupSettings, setAiSettings, testAiConnection, setSyncSettings, testSyncConnection, syncNow, saveCustomTheme, deleteCustomTheme, exportCustomTheme, importCustomThemes, getVaultStats, findOrphanedAttachments, trashOrphanedAttachments } from '$lib/api';
 	import { darkThemes, isMobile, isAndroid } from '$lib/platform';
 	import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
 	import { listen } from '@tauri-apps/api/event';
@@ -670,6 +670,13 @@
 		{ label: 'Loose', value: 2.0 },
 	];
 
+	const paragraphSpacingPresets = [
+		{ label: 'Compact', value: 0.4 },
+		{ label: 'Normal', value: 0.75 },
+		{ label: 'Relaxed', value: 1.0 },
+		{ label: 'Spacious', value: 1.5 },
+	];
+
 	const uiScalePresets = [
 		{ label: '80%', value: 0.8 },
 		{ label: '90%', value: 0.9 },
@@ -693,6 +700,7 @@
 	let scrollToChangeFontSize = $state($appConfig?.scroll_to_change_font_size ?? true);
 	let activeFontFamily = $state($appConfig?.font_family ?? 'system');
 	let activeLineHeight = $state($appConfig?.line_height ?? 1.6);
+	let activeParagraphSpacing = $state($appConfig?.paragraph_spacing ?? 0.4);
 	let activeUiScale = $state($appConfig?.ui_scale ?? 1);
 	let activeContentWidth = $state<number | null>($appConfig?.content_width ?? null);
 	let themeDropdownOpen = $state(false);
@@ -1131,6 +1139,17 @@
 		document.documentElement.style.setProperty('--editor-line-height', String(value));
 	}
 
+	function selectParagraphSpacing(value: number) {
+		activeParagraphSpacing = value;
+		applyParagraphSpacing(value);
+		if ($appConfig) $appConfig.paragraph_spacing = value;
+		setParagraphSpacing(value).catch((e) => console.error('Failed to save paragraph spacing:', e));
+	}
+
+	function applyParagraphSpacing(value: number) {
+		document.documentElement.style.setProperty('--editor-paragraph-spacing', `${value}em`);
+	}
+
 	function selectUiScale(value: number) {
 		activeUiScale = value;
 		applyUiScale(value);
@@ -1225,6 +1244,11 @@
 		if (savedLineHeight) {
 			activeLineHeight = savedLineHeight;
 			applyLineHeight(savedLineHeight);
+		}
+		const savedParagraphSpacing = $appConfig?.paragraph_spacing;
+		if (savedParagraphSpacing) {
+			activeParagraphSpacing = savedParagraphSpacing;
+			applyParagraphSpacing(savedParagraphSpacing);
 		}
 		const savedContentWidth = $appConfig?.content_width;
 		if (savedContentWidth) {
@@ -2104,6 +2128,23 @@
 										</button>
 									{/each}
 								</div>
+							</div>
+
+							<div class="settings-section">
+								<h3>Paragraph Spacing</h3>
+								<div class="font-size-options">
+									{#each paragraphSpacingPresets as preset}
+										<button
+											class="font-size-btn"
+											class:active={activeParagraphSpacing === preset.value}
+											onclick={() => selectParagraphSpacing(preset.value)}
+										>
+											<span class="font-size-label">{preset.label}</span>
+											<span class="font-size-value">{preset.value}em</span>
+										</button>
+									{/each}
+								</div>
+								<p class="setting-hint">Space between paragraphs, in em (1em is the current font size). Line height controls the space inside a paragraph.</p>
 							</div>
 
 							<div class="settings-section">

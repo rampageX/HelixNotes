@@ -10602,7 +10602,7 @@
 	}
 
 	:global(.tiptap-wrapper .tiptap p) {
-		margin: 0 0 0.4em;
+		margin: 0 0 var(--editor-paragraph-spacing, 0.4em);
 		line-height: var(--editor-line-height, 1.65);
 	}
 

@@ -692,6 +692,14 @@ pub fn set_line_height(state: State<'_, AppState>, height: f64) -> Result<(), St
 }
 
 #[tauri::command]
+pub fn set_paragraph_spacing(state: State<'_, AppState>, spacing: f64) -> Result<(), String> {
+    let mut config = state.config.lock().map_err(|e| e.to_string())?;
+    config.paragraph_spacing = Some(spacing);
+    save_app_config(&config)?;
+    Ok(())
+}
+
+#[tauri::command]
 pub fn set_ui_scale(app: AppHandle, state: State<'_, AppState>, scale: f64) -> Result<(), String> {
     let mut config = state.config.lock().map_err(|e| e.to_string())?;
     config.ui_scale = Some(scale);

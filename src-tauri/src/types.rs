@@ -204,6 +204,8 @@ pub struct AppConfig {
     #[serde(default)]
     pub line_height: Option<f64>,
     #[serde(default)]
+    pub paragraph_spacing: Option<f64>,
+    #[serde(default)]
     pub ui_scale: Option<f64>,
     #[serde(default)]
     pub content_width: Option<u32>,
@@ -374,6 +376,7 @@ impl Default for AppConfig {
             toolbar_layout: None,
             font_family: None,
             line_height: None,
+            paragraph_spacing: None,
             ui_scale: None,
             content_width: None,
             compact_notes: false,

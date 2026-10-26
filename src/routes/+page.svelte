@@ -203,6 +203,9 @@
 			if (config.line_height) {
 				document.documentElement.style.setProperty('--editor-line-height', String(config.line_height));
 			}
+			if (config.paragraph_spacing) {
+				document.documentElement.style.setProperty('--editor-paragraph-spacing', `${config.paragraph_spacing}em`);
+			}
 			if (config.content_width) {
 				document.documentElement.style.setProperty('--editor-content-width', `${config.content_width}px`);
 			}
