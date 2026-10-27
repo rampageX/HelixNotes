@@ -1,4 +1,4 @@
-pub mod frontmatter;
+pub use helix_sync::vault::frontmatter;
 pub mod import;
 pub mod operations;
 pub mod watcher;
