@@ -26,13 +26,50 @@ use tauri::{
     tray::TrayIconBuilder,
 };
 
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
-pub fn run() {
-    // Work around blank window from WebKitGTK DMABUF/GBM allocation failures on some Linux GPUs.
-    #[cfg(target_os = "linux")]
-    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
+/// The AppImage launcher forces `GDK_BACKEND=x11`, which runs the app through XWayland on a
+/// Wayland session. That adds input and frame latency, so touchpad scrolling feels laggy.
+/// Switch to native Wayland when the session offers it. `HELIX_FORCE_X11=1` opts out, and so
+/// does the proprietary NVIDIA driver, where native Wayland is the riskier setup.
+#[cfg(target_os = "linux")]
+fn should_use_native_wayland(
+    gdk_backend: Option<&str>,
+    wayland_display: Option<&str>,
+    force_x11: Option<&str>,
+    nvidia_driver: bool,
+) -> bool {
+    let force_x11 = force_x11.is_some_and(|value| !value.is_empty() && value != "0");
+    gdk_backend == Some("x11")
+        && wayland_display.is_some_and(|value| !value.is_empty())
+        && !force_x11
+        && !nvidia_driver
+}
+
+#[cfg(target_os = "linux")]
+fn configure_linux_graphics() {
+    let nvidia_driver = std::path::Path::new("/proc/driver/nvidia").exists();
+    let var = |name: &str| std::env::var(name).ok();
+
+    if should_use_native_wayland(
+        var("GDK_BACKEND").as_deref(),
+        var("WAYLAND_DISPLAY").as_deref(),
+        var("HELIX_FORCE_X11").as_deref(),
+        nvidia_driver,
+    ) {
+        std::env::set_var("GDK_BACKEND", "wayland");
+    }
+
+    // WebKitGTK's DMABUF renderer fails to allocate buffers on the proprietary NVIDIA driver,
+    // which shows a blank window. Other GPUs keep it on, since shared-memory frame copies make
+    // scrolling noticeably less smooth. A value set by the user always wins.
+    if nvidia_driver && std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
         std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
     }
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    #[cfg(target_os = "linux")]
+    configure_linux_graphics();
 
     rustls::crypto::ring::default_provider()
         .install_default()
@@ -552,5 +589,83 @@ fn fix_macos_traffic_lights(window: &tauri::Window) {
         frame.origin.y = button_superview.convertPoint_fromView(target, None).y;
         frame.origin.x = LEFT_INSET + index as f64 * button_spacing;
         button.setFrameOrigin(frame.origin);
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod linux_graphics_tests {
+    use super::should_use_native_wayland;
+
+    #[test]
+    fn replaces_forced_x11_on_a_wayland_session() {
+        assert!(should_use_native_wayland(
+            Some("x11"),
+            Some("wayland-0"),
+            None,
+            false
+        ));
+    }
+
+    #[test]
+    fn keeps_x11_when_opted_out() {
+        assert!(!should_use_native_wayland(
+            Some("x11"),
+            Some("wayland-0"),
+            Some("1"),
+            false
+        ));
+    }
+
+    #[test]
+    fn treats_empty_and_zero_opt_out_as_off() {
+        assert!(should_use_native_wayland(
+            Some("x11"),
+            Some("wayland-0"),
+            Some("0"),
+            false
+        ));
+        assert!(should_use_native_wayland(
+            Some("x11"),
+            Some("wayland-0"),
+            Some(""),
+            false
+        ));
+    }
+
+    #[test]
+    fn ignores_an_empty_wayland_display() {
+        assert!(!should_use_native_wayland(
+            Some("x11"),
+            Some(""),
+            None,
+            false
+        ));
+        assert!(!should_use_native_wayland(Some("x11"), None, None, false));
+    }
+
+    #[test]
+    fn keeps_x11_on_the_nvidia_driver() {
+        assert!(!should_use_native_wayland(
+            Some("x11"),
+            Some("wayland-0"),
+            None,
+            true
+        ));
+    }
+
+    #[test]
+    fn leaves_other_backends_alone() {
+        assert!(!should_use_native_wayland(
+            None,
+            Some("wayland-0"),
+            None,
+            false
+        ));
+        assert!(!should_use_native_wayland(
+            Some("wayland"),
+            Some("wayland-0"),
+            None,
+            false
+        ));
     }
 }
