@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   frontend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -25,3 +25,33 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm exec playwright test --config tests/browser/playwright.config.ts tests/browser/live-preview.spec.ts --workers=2
+
+  windows-test-build:
+    needs: frontend
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tauri build --no-bundle
+      - name: Stage test executable and corresponding source
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist-test | Out-Null
+          Copy-Item src-tauri/target/release/helixnotes.exe dist-test/HelixNotes.exe
+          git archive --format=zip --output=dist-test/Source.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HelixNotes-SVG-Windows-x64-test
+          path: dist-test/
+          if-no-files-found: error
+          retention-days: 7
