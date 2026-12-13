@@ -687,3 +687,12 @@ test('an image with a width or height is written as HTML so the size is kept', (
   assert.equal(html, '<img src="d.png" alt="Logo &quot;x&quot;" width="120" height="40">');
   assert.match(markdown.render(html), /<img src="d.png" alt="Logo &quot;x&quot;" width="120" height="40">/);
 });
+
+test('embedded SVG survives rich-text image serialization and Markdown parsing', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 16"><text x="1" y="12">颗粒表</text></svg>';
+  const uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  const doc = schema.node('paragraph', null, [schema.nodes.image.create({ src: uri, alt: 'diagram' })]);
+  const saved = serializeInlineMarkdown(doc);
+  assert.equal(saved, '![diagram](' + uri + ')');
+  assert.ok(editorMarkdown.render(saved).includes('src="' + uri + '"'));
+});
