@@ -1,0 +1,93 @@
+name: Sync GitLab upstream
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: helixnotes-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.merge.outputs.changed }}
+      base: ${{ steps.merge.outputs.base }}
+      candidate: ${{ steps.merge.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: merge
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          base="$(git rev-parse HEAD)"
+          bash scripts/sync-upstream.sh
+          candidate="$(git rev-parse HEAD)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+          if [[ "$base" == "$candidate" ]]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git bundle create "$RUNNER_TEMP/upstream.bundle" refs/heads/main "^$base"
+          fi
+      - if: steps.merge.outputs.changed == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.merge.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - if: steps.merge.outputs.changed == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.merge.outputs.changed == 'true'
+        run: pnpm check && pnpm test && pnpm build
+      - if: steps.merge.outputs.changed == 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: steps.merge.outputs.changed == 'true'
+        run: pnpm exec playwright test --config tests/browser/playwright.config.ts tests/browser/live-preview.spec.ts --workers=2
+      - if: steps.merge.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-candidate
+          path: ${{ runner.temp }}/upstream.bundle
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: upstream-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Publish tested merge without force
+        shell: bash
+        env:
+          BASE: ${{ needs.prepare.outputs.base }}
+          CANDIDATE: ${{ needs.prepare.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$BASE" ]] || { echo "main changed; rerun sync"; exit 1; }
+          git fetch "$RUNNER_TEMP/candidate/upstream.bundle" refs/heads/main:refs/heads/sync-candidate
+          [[ "$(git rev-parse sync-candidate)" == "$CANDIDATE" ]]
+          git merge-base --is-ancestor "$BASE" "$CANDIDATE"
+          git push origin "$CANDIDATE:refs/heads/main"
