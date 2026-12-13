@@ -3,6 +3,7 @@ import { Decoration, EditorView, ViewPlugin, WidgetType, type DecorationSet, typ
 import { syntaxTree } from '@codemirror/language';
 import MarkdownIt from 'markdown-it';
 import { slashCommands } from './slash-commands.ts';
+import { isSvgDataImage } from '../svgDataImage.ts';
 
 export interface LivePreviewOptions {
 	resolveImage?: (href: string) => string;
@@ -23,9 +24,10 @@ export type PreviewSpan = {
 const markdown = new MarkdownIt({ html: false });
 
 /** Never interpret raw HTML or arbitrary URI schemes as preview content. */
-export function previewDestination(raw: string): string | null {
+export function previewDestination(raw: string, image = false): string | null {
 	const href = markdown.utils.unescapeAll(raw.replace(/^<([\s\S]*)>$/, '$1'));
 	if (!href || /[\u0000-\u001f\u007f]/.test(href)) return null;
+	if (image && isSvgDataImage(href)) return href;
 	if (/^[a-z]:[\\/]/i.test(href)) return href;
 	if (/^[a-z][\w+.-]*:/i.test(href) && !/^(https?:|mailto:|asset:|imgproxy:|blob:)/i.test(href)
 		&& !/^data:image\/(png|jpeg|gif|webp);base64,[a-z\d+/=]+$/i.test(href)) return null;
@@ -127,7 +129,7 @@ export function previewSpans(state: EditorState, visible: readonly { from: numbe
 			if (to - from > 30_000) return false;
 			const url = node.getChild('URL');
 			if (!url) return false; // Wiki/reference links remain editable literal text.
-			const href = previewDestination(state.sliceDoc(url.from, url.to));
+			const href = previewDestination(state.sliceDoc(url.from, url.to), name === 'Image');
 			if (!href) return false;
 			const marks = node.getChildren('LinkMark');
 			const close = marks.find(mark => state.sliceDoc(mark.from, mark.to) === ']');

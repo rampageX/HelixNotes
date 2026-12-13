@@ -152,3 +152,17 @@ test('mode selection preserves existing defaults and legacy toggles remember the
   selectEditorMode('invalid'); assert.equal(get(editorMode), 'source');
   selectEditorMode('rich'); livePreviewMode.set(false);
 });
+
+test('SVG data images preview without allowing SVG data links or changing source', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 16"><text>原始</text></svg>';
+  for (const uri of ['data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')]) {
+    assert.equal(previewDestination(uri), null);
+    assert.equal(previewDestination(uri, true), uri);
+    const c = fixture('![diagram](' + uri + ')\n\n[open](' + uri + ')');
+    const before = c.state.doc.toString();
+    const spans = previewSpans(c.state);
+    assert.deepEqual(spans.filter(span => span.kind === 'image').map(span => span.href), [uri]);
+    assert.ok(!spans.some(span => span.kind === 'mark' && span.href));
+    assert.equal(c.state.doc.toString(), before);
+  }
+});

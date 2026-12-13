@@ -177,3 +177,15 @@ test('"/" menu inserts Markdown with the keyboard and by tapping, and stays clos
 	await typeAtEnd('/h');
 	await expect(menu).toBeHidden();
 });
+
+test('embedded SVG actually decodes in an isolated image without executing script', async ({ page }) => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40" onload="window.previewInjected=true"><rect width="120" height="40" fill="#299783"/><script>window.previewInjected=true</script><text x="5" y="20">原始</text></svg>';
+  const uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  const markdown = 'Caret\n\n![](' + uri + ')';
+  await page.evaluate(text => (window as any).previewFixture.load(text), markdown);
+  const image = page.locator('.lp-image img');
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(120);
+  expect(await page.evaluate(() => (window as any).previewInjected)).toBeUndefined();
+  expect((await snapshot(page)).text).toBe(markdown);
+});

@@ -20,7 +20,7 @@
 	drawing.fillStyle = '#264e47'; drawing.font = '24px sans-serif'; drawing.fillText('Local image preview', 30, 80);
 	drawing.font = '16px sans-serif'; drawing.fillText('Select to edit its Markdown', 30, 116);
 	const image = canvas.toDataURL();
-	const resolveImage = () => image;
+	const resolveImage = (href: string) => href.startsWith('data:image/svg+xml') ? href : image;
 	const openLink = (href: string) => { opened.push(href); };
 	Object.assign(window, { previewFixture: {
 		initial,

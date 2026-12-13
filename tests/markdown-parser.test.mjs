@@ -290,3 +290,15 @@ test('an empty paragraph marker glued to an image by older versions still shows 
   assert.match(parser.render('<!-- -->text'), /^<!-- -->text/);
   assert.equal(unescape(escapedCode(parser.render('```\n<!-- -->![](a.png)\n```'))), '<!-- -->![](a.png)');
 });
+
+test('SVG data URLs render only as images, including percent-encoded UTF-8 and Base64', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 16"><text x="0" y="12">原始</text><rect width="10" height="10" fill="#299783"/></svg>';
+  for (const uri of ['data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')]) {
+    const html = parser.render('![diagram](' + uri + ' "SVG")');
+    assert.ok(html.includes('src="' + uri + '"'), html);
+    assert.match(html, /<img[^>]*alt="diagram"[^>]*title="SVG"/);
+    assert.doesNotMatch(parser.render('[open](' + uri + ')'), /<a\b/);
+    assert.doesNotMatch(parser.render('`![diagram](' + uri + ')`'), /<img\b/);
+  }
+  assert.doesNotMatch(parser.render('![bad](data:text/html,%3Cscript%3E)'), /<img\b/);
+});

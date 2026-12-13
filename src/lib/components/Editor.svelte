@@ -44,6 +44,7 @@
 	import { debounce } from '$lib/utils/debounce';
 	import { formatClockTime } from '$lib/utils/time';
 	import DOMPurify from 'dompurify';
+	import { isSvgDataImage } from '$lib/editor/svgDataImage';
 	import { splitSnapshot } from '$lib/utils/history-comparison';
 	import HistoryReview from './HistoryReview.svelte';
 	import { RevisionSaveQueue, type SaveRevision } from '$lib/utils/revision-save';
@@ -1063,6 +1064,13 @@
 	}
 
 	const CustomImage = Image.extend({
+		parseHTML() {
+			return [
+				{ tag: 'img[src^="data:image/svg+xml" i]', getAttrs: element =>
+					isSvgDataImage(element.getAttribute('src') ?? '') ? null : false },
+				...(this.parent?.() ?? []),
+			];
+		},
 		addAttributes() {
 			return {
 				...this.parent?.(),

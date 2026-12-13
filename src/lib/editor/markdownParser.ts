@@ -3,6 +3,8 @@ import type Token from 'markdown-it/lib/token.mjs';
 import type StateBlock from 'markdown-it/lib/rules_block/state_block.mjs';
 import type StateInline from 'markdown-it/lib/rules_inline/state_inline.mjs';
 import fenceRule from 'markdown-it/lib/rules_block/fence.mjs';
+import imageRule from 'markdown-it/lib/rules_inline/image.mjs';
+import { isSvgDataImage } from './svgDataImage.ts';
 import markdownItMark from 'markdown-it-mark';
 import markdownItSup from 'markdown-it-sup';
 import markdownItSub from 'markdown-it-sub';
@@ -239,7 +241,7 @@ function legacyLink(state: StateInline, silent: boolean): boolean {
     destination = stripLinkTitle(destination);
   }
   const href = state.md.normalizeLink(destination.replace(/ /g, '%20'));
-  if (!state.md.validateLink(href)) return false;
+  if (!state.md.validateLink(href) && !(image && isSvgDataImage(href))) return false;
   if (!silent) {
     const label = state.src.slice(labelStart + 1, labelEnd);
     const from = destinationStart + raw.indexOf(destination);
@@ -398,11 +400,25 @@ function literalHtml(state: { tokens: Token[]; md: MarkdownIt }): void {
   }
 }
 
+// The native image rule uses the same URL validator as links. Make the SVG
+// exception only while parsing an image; the normal link rule stays unchanged.
+function svgImageRule(state: StateInline, silent: boolean): boolean {
+  if (state.src[state.pos] !== '!' || state.src[state.pos + 1] !== '[') return false;
+  const validate = state.md.validateLink;
+  state.md.validateLink = (url) => isSvgDataImage(url) || validate.call(state.md, url);
+  try {
+    return imageRule(state, silent);
+  } finally {
+    state.md.validateLink = validate;
+  }
+}
+
 export function createEditorMarkdownParser(): MarkdownIt {
   const md = MarkdownIt({ html: true, linkify: false, breaks: false })
     .use(markdownItMark).use(markdownItSup).use(markdownItSub);
   // Existing editor convention: tab-indented prose does not become an indented code block.
   md.disable('code');
+  md.inline.ruler.at('image', svgImageRule);
   installMath(md);
   md.inline.ruler.before('link', 'helix_wiki', wikiLink);
   md.inline.ruler.before('backticks', 'helix_space_code', spaceCode);
