@@ -35,7 +35,8 @@ jobs:
           workspaces: src-tauri
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm test
+      - name: Run cross-platform unit tests on Windows
+        run: pnpm test
       - run: pnpm tauri build --no-bundle
       - name: Package executable and license
         shell: pwsh

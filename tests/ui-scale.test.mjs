@@ -5,7 +5,7 @@ import { createContext, Script } from 'node:vm';
 import ts from 'typescript';
 
 const source = await readFile(new URL('../src/lib/ui-scale.ts', import.meta.url), 'utf8');
-const script = new Script(ts.transpileModule(source.replace(/^import .*;\n/gm, ''), {
+const script = new Script(ts.transpileModule(source.replace(/^import .*;\r?\n/gm, ''), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
 }).outputText);
 
