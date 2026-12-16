@@ -1,0 +1,143 @@
+name: Integrate upstream HelixNotes v1.3.9
+on:
+  push:
+    branches: [test/upstream-v1.3.9]
+    paths: ['.github/workflows/integrate-upstream-v139.yml']
+permissions:
+  contents: read
+concurrency:
+  group: helixnotes-upstream-sync
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      base: ${{ steps.merge.outputs.base }}
+      candidate: ${{ steps.merge.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: merge
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$(git rev-parse HEAD)"
+          [[ "$base" == e380d7d7026d51abcd22d5e0f8a0c242b1d74d4a ]]
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags https://gitlab.com/ArkHost/HelixNotes.git refs/tags/v1.3.9
+          upstream="$(git rev-parse FETCH_HEAD)"
+          [[ "$upstream" == 0d24ba685670c82147622698b703ef461756734e ]]
+          file=src/lib/editor/markdownParser.ts
+          if ! git merge --no-commit --no-ff "$upstream"; then
+            [[ "$(git diff --name-only --diff-filter=U)" == "$file" ]]
+            [[ "$(git rev-parse ":2:$file")" == fec8330348fed2db1f7e25b81686d7b4ca3f0ded ]]
+            [[ "$(git rev-parse ":3:$file")" == 993ae5520965775cc15c8a46501649e6d3c67d54 ]]
+            git checkout --theirs -- "$file"
+            git apply <<'SVG_PATCH'
+            diff --git a/src/lib/editor/markdownParser.ts b/src/lib/editor/markdownParser.ts
+            index 993ae55..f6c4614 100644
+            --- a/src/lib/editor/markdownParser.ts
+            +++ b/src/lib/editor/markdownParser.ts
+            @@ -3,6 +3,8 @@ import type Token from 'markdown-it/lib/token.mjs';
+             import type StateBlock from 'markdown-it/lib/rules_block/state_block.mjs';
+             import type StateInline from 'markdown-it/lib/rules_inline/state_inline.mjs';
+             import fenceRule from 'markdown-it/lib/rules_block/fence.mjs';
+            +import imageRule from 'markdown-it/lib/rules_inline/image.mjs';
+            +import { isSvgDataImage } from './svgDataImage.ts';
+             import markdownItMark from 'markdown-it-mark';
+             import markdownItSup from 'markdown-it-sup';
+             import markdownItSub from 'markdown-it-sub';
+            @@ -239,7 +241,7 @@ function legacyLink(state: StateInline, silent: boolean): boolean {
+                 destination = stripLinkTitle(destination);
+               }
+               const href = state.md.normalizeLink(destination.replace(/ /g, '%20'));
+            -  if (!state.md.validateLink(href)) return false;
+            +  if (!state.md.validateLink(href) && !(image && isSvgDataImage(href))) return false;
+               if (!silent) {
+                 const label = state.src.slice(labelStart + 1, labelEnd);
+                 const from = destinationStart + raw.indexOf(destination);
+            @@ -414,6 +416,19 @@ function literalHtml(state: { tokens: Token[]; md: MarkdownIt }): void {
+               }
+             }
+             
+            +// The native image rule uses the same URL validator as links. Make the SVG
+            +// exception only while parsing an image; the normal link rule stays unchanged.
+            +function svgImageRule(state: StateInline, silent: boolean): boolean {
+            +  if (state.src[state.pos] !== '!' || state.src[state.pos + 1] !== '[') return false;
+            +  const validate = state.md.validateLink;
+            +  state.md.validateLink = (url) => isSvgDataImage(url) || validate.call(state.md, url);
+            +  try {
+            +    return imageRule(state, silent);
+            +  } finally {
+            +    state.md.validateLink = validate;
+            +  }
+            +}
+            +
+             /** Whether `markdown` is read as one HTML block that is shown as plain text, line for line. */
+             export function isLiteralHtmlBlock(md: MarkdownIt, markdown: string): boolean {
+               const tokens = md.parse(markdown, {});
+            @@ -425,6 +440,7 @@ export function createEditorMarkdownParser(): MarkdownIt {
+                 .use(markdownItMark).use(markdownItSup).use(markdownItSub);
+               // Existing editor convention: tab-indented prose does not become an indented code block.
+               md.disable('code');
+            +  md.inline.ruler.at('image', svgImageRule);
+               installMath(md);
+               md.inline.ruler.before('link', 'helix_wiki', wikiLink);
+               md.inline.ruler.before('backticks', 'helix_space_code', spaceCode);
+            SVG_PATCH
+            git add "$file"
+          fi
+          [[ "$(git write-tree)" == f970aed6ef1bd4a0e35561325cbd140ec62e320f ]]
+          git diff --cached --check
+          git commit -m 'Merge HelixNotes upstream v1.3.9 and preserve embedded SVG support'
+          candidate="$(git rev-parse HEAD)"
+          git bundle create "$RUNNER_TEMP/upstream.bundle" refs/heads/main "^$base"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check && pnpm test && pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright test --config tests/browser/playwright.config.ts tests/browser/live-preview.spec.ts tests/browser/roundtrip.spec.ts tests/browser/callout-backspace.spec.ts --workers=2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-candidate
+          path: ${{ runner.temp }}/upstream.bundle
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: upstream-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Publish verified upstream merge without force
+        shell: bash
+        env:
+          BASE: ${{ needs.prepare.outputs.base }}
+          CANDIDATE: ${{ needs.prepare.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$BASE" ]]
+          git fetch "$RUNNER_TEMP/candidate/upstream.bundle" refs/heads/main:refs/heads/sync-candidate
+          [[ "$(git rev-parse sync-candidate)" == "$CANDIDATE" ]]
+          [[ "$(git rev-parse "$CANDIDATE^{tree}")" == f970aed6ef1bd4a0e35561325cbd140ec62e320f ]]
+          git merge-base --is-ancestor "$BASE" "$CANDIDATE"
+          git push origin "$CANDIDATE:refs/heads/main"
