@@ -151,6 +151,66 @@ async fn native_edits_preserve_identity_custom_metadata_and_conflict_history() {
 }
 
 #[tokio::test]
+async fn create_note_needs_editing_access_and_never_overwrites() {
+    let f = fixture();
+    approve(&f, true);
+    let read = connection(&f, Access::Read).await;
+    assert!(bridge::call(&read, "create_note", json!({"title":"Plan"}))
+        .await
+        .unwrap_err()
+        .contains("Editing"));
+    std::fs::create_dir(std::path::Path::new(&f.vault.path).join("Work")).unwrap();
+    let connection = connection(&f, Access::Write).await;
+    let first = bridge::call(
+        &connection,
+        "create_note",
+        json!({"title":"Plan","body":"Step one\n","notebook":"Work","tags":["ai"]}),
+    )
+    .await
+    .unwrap();
+    assert_eq!(first["applied"], true);
+    assert_eq!(first["path"], "Work/Plan.md");
+    let path = std::path::Path::new(&f.vault.path).join("Work/Plan.md");
+    let note = operations::read_vault_note(&f.vault.path, &path.to_string_lossy()).unwrap();
+    assert_eq!(note.meta.title, "Plan");
+    assert_eq!(note.meta.tags, vec!["ai".to_string()]);
+    assert!(!note.meta.id.is_empty());
+    assert!(note.content.contains("# Plan\n\nStep one"));
+    assert_eq!(first["revision"], json!(policy::hash(note.raw.as_bytes())));
+    // A taken name gets a numbered file; the original is untouched.
+    let second = bridge::call(
+        &connection,
+        "create_note",
+        json!({"title":"Plan","notebook":"Work"}),
+    )
+    .await
+    .unwrap();
+    assert_eq!(second["path"], "Work/Plan 1.md");
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), note.raw);
+    // The created note can be edited with its returned revision.
+    let edited = bridge::call(&connection, "edit_note", json!({"path":first["path"],"expectedRevision":first["revision"],"find":"Step one","replace":"Step two"}))
+        .await
+        .unwrap();
+    assert_eq!(edited["applied"], true);
+    for bad in [
+        json!({"title":"  "}),
+        json!({"title":".hidden"}),
+        json!({"title":"Two\nlines"}),
+        json!({"title":"X","notebook":"Missing"}),
+        json!({"title":"X","notebook":"../outside"}),
+        json!({"title":"X","notebook":".helixnotes"}),
+        json!({"title":"X","id":"forged"}),
+    ] {
+        assert!(
+            bridge::call(&connection, "create_note", bad.clone())
+                .await
+                .is_err(),
+            "{bad}"
+        );
+    }
+}
+
+#[tokio::test]
 async fn a_dirty_or_unresponsive_editor_blocks_native_writes() {
     let f = fixture();
     approve(&f, false);

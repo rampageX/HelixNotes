@@ -453,6 +453,77 @@ impl<R: tauri::Runtime> Core<R> {
         drop(grants);
         result
     }
+    async fn create(
+        self: Arc<Self>,
+        id: String,
+        generation: String,
+        create: notes::Create,
+    ) -> Result<Value, String> {
+        // A new file cannot collide with an open editor, so no window freeze is needed.
+        // Detached from the HTTP socket like edit: a started write runs to completion.
+        let grants = self.grants.clone().read_owned().await;
+        let grant = grants
+            .iter()
+            .find(|grant| {
+                grant.id == id && grant.mode == Access::Write && grant.secret == generation
+            })
+            .cloned()
+            .ok_or("Editing is not allowed for this connection.")?;
+        let state = self.app.state::<crate::state::AppState>();
+        let _transition = state
+            .vault_transition
+            .try_lock()
+            .map_err(|_| "The vault is switching. Retry when it is ready.")?;
+        let _maintenance = state
+            .vault_maintenance
+            .try_lock()
+            .map_err(|_| "The vault is syncing or running maintenance. Retry when it finishes.")?;
+        {
+            let config = state.config.lock().map_err(|_| "Config is unavailable.")?;
+            grant.validate(&config)?;
+        }
+        let notebook = notes::check_create(&grant, &create)?;
+        let save = state
+            .note_save
+            .clone()
+            .try_lock_owned()
+            .map_err(|_| "Another native note operation is running. Retry when it finishes.")?;
+        let search = state.vault_snapshot(&grant.vault.path)?;
+        let app = self.app.clone();
+        let result = tauri::async_runtime::spawn_blocking(move || {
+            let _save = save;
+            {
+                let state = app.state::<crate::state::AppState>();
+                let config = state.config.lock().map_err(|_| "Config is unavailable.")?;
+                grant.validate(&config)?;
+            }
+            let body = if create.body.is_empty() { "\n" } else { create.body.as_str() };
+            let entry = crate::vault::operations::create_note_with_content(
+                &grant.root.to_string_lossy(),
+                notebook.as_deref(),
+                &create.title,
+                create.tags,
+                body,
+            )?;
+            let relative = entry.relative_path.replace('\\', "/");
+            let logical = notes::logical_path(&grant, &relative);
+            crate::commands::index_note_bg(search, &logical.to_string_lossy());
+            let event = crate::vault::watcher::changed_entry(
+                logical,
+                "create",
+                std::path::Path::new(&grant.vault.path),
+            );
+            let _ = app.emit("file-changed", event);
+            let revision = notes::read_raw(&grant, &relative)
+                .ok()
+                .map(|raw| policy::hash(raw.as_bytes()));
+            Ok::<_, String>(json!({"applied":true,"path":relative,"title":entry.meta.title,"id":entry.meta.id,"revision":revision}))
+        })
+        .await
+        .map_err(|_| "Native create worker failed.")?;
+        drop(grants);
+        result
+    }
 }
 
 fn main_window<R: tauri::Runtime>(window: &tauri::WebviewWindow<R>) -> Result<(), String> {

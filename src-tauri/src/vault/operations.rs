@@ -942,6 +942,18 @@ pub fn create_note(
     notebook_relative: Option<&str>,
     title: &str,
 ) -> Result<NoteEntry, String> {
+    create_note_with_content(vault_path, notebook_relative, title, Vec::new(), "\n")
+}
+
+/// Create a note with initial tags and body. The file name follows the title and
+/// never replaces an existing note: a numbered name is chosen instead.
+pub fn create_note_with_content(
+    vault_path: &str,
+    notebook_relative: Option<&str>,
+    title: &str,
+    tags: Vec<String>,
+    body: &str,
+) -> Result<NoteEntry, String> {
     let requested_dir = match notebook_relative {
         Some(rel) => Path::new(vault_path).join(safe_relative_path(rel)?),
         None => PathBuf::from(vault_path),
@@ -962,14 +974,20 @@ pub fn create_note(
     let meta = NoteMeta {
         id: Uuid::new_v4().to_string(),
         title: title.to_string(),
-        tags: Vec::new(),
+        tags,
         pinned: false,
         created: now,
         modified: now,
     };
 
-    let raw = frontmatter::update_note_raw(&meta, "\n");
-    fs::write(&file_path, raw).map_err(|e| e.to_string())?;
+    let raw = frontmatter::update_note_raw(&meta, body);
+    // create_new: never write through a file or link that appeared after the name check.
+    let mut file = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&file_path)
+        .map_err(|e| e.to_string())?;
+    std::io::Write::write_all(&mut file, raw.as_bytes()).map_err(|e| e.to_string())?;
 
     let vault_root = Path::new(vault_path);
     let relative = file_path

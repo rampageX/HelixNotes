@@ -1220,7 +1220,7 @@
   "mcp.privacy": "Tu cliente de IA puede enviar las notas recibidas al proveedor de su modelo. No se comparten otras bóvedas ni los ajustes internos.",
   "mcp.loading": "Comprobando acceso MCP…",
   "mcp.failed": "MCP: {error}",
-  "mcp.confirmWrite": "¿Permitir que tu cliente MCP edite notas en «{vault}»? Podrá cambiar texto, títulos, etiquetas y elementos fijados. Se usan el guardado y el historial normales; los borradores sin guardar bloquean los cambios. Continúa solo si confías en este cliente.",
+  "mcp.confirmWrite": "¿Permitir que tu cliente MCP edite notas en «{vault}»? Podrá crear notas y cambiar texto, títulos, etiquetas y elementos fijados. Se usan el guardado y el historial normales; los borradores sin guardar bloquean los cambios. Continúa solo si confías en este cliente.",
   "mcp.applying": "Aplicando un cambio MCP…",
   "mcp.chooseVault": "Elegir bóveda"
 }

@@ -1220,7 +1220,7 @@
   "mcp.privacy": "Votre client IA peut transmettre les notes reçues au fournisseur de son modèle. Les autres coffres et les paramètres internes ne sont pas partagés.",
   "mcp.loading": "Vérification de l’accès MCP…",
   "mcp.failed": "MCP : {error}",
-  "mcp.confirmWrite": "Autoriser votre client MCP à modifier les notes de « {vault} » ? Il pourra changer le texte, les titres, les étiquettes et l’épinglage. Les changements utilisent l’enregistrement et l’historique habituels ; les brouillons non enregistrés les bloquent. Continuez uniquement si vous faites confiance à ce client.",
+  "mcp.confirmWrite": "Autoriser votre client MCP à modifier les notes de « {vault} » ? Il pourra créer des notes et changer le texte, les titres, les étiquettes et l’épinglage. Les changements utilisent l’enregistrement et l’historique habituels ; les brouillons non enregistrés les bloquent. Continuez uniquement si vous faites confiance à ce client.",
   "mcp.applying": "Application d’une modification MCP…",
   "mcp.chooseVault": "Choisir un coffre"
 }

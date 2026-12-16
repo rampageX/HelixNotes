@@ -1220,7 +1220,7 @@
   "mcp.privacy": "Il client IA può inviare le note ricevute al fornitore del modello. Altri archivi e impostazioni interne non vengono condivisi.",
   "mcp.loading": "Verifica dell’accesso MCP…",
   "mcp.failed": "MCP: {error}",
-  "mcp.confirmWrite": "Consentire al client MCP di modificare le note in «{vault}»? Potrà cambiare testo, titoli, etichette e note fissate. Le modifiche usano il normale salvataggio e la cronologia; le bozze non salvate le bloccano. Continua solo se ti fidi di questo client.",
+  "mcp.confirmWrite": "Consentire al client MCP di modificare le note in «{vault}»? Potrà creare note e cambiare testo, titoli, etichette e note fissate. Le modifiche usano il normale salvataggio e la cronologia; le bozze non salvate le bloccano. Continua solo se ti fidi di questo client.",
   "mcp.applying": "Applicazione di una modifica MCP…",
   "mcp.chooseVault": "Scegli archivio"
 }
