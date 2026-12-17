@@ -1220,7 +1220,7 @@
   "mcp.privacy": "Ihr KI-Client kann abgerufene Notizen an seinen Modellanbieter senden. Andere Tresore und interne Einstellungen werden nicht freigegeben.",
   "mcp.loading": "MCP-Zugriff wird geprüft…",
   "mcp.failed": "MCP: {error}",
-  "mcp.confirmWrite": "Darf Ihr MCP-Client Notizen in „{vault}“ bearbeiten? Er kann Text, Titel, Tags und Anheftungen ändern. Änderungen nutzen normales Speichern und den Versionsverlauf; ungespeicherte Entwürfe blockieren sie. Fahren Sie nur fort, wenn Sie diesem Client vertrauen.",
+  "mcp.confirmWrite": "Darf Ihr MCP-Client Notizen in „{vault}“ bearbeiten? Er kann Notizen erstellen und Text, Titel, Tags und Anheftungen ändern. Änderungen nutzen normales Speichern und den Versionsverlauf; ungespeicherte Entwürfe blockieren sie. Fahren Sie nur fort, wenn Sie diesem Client vertrauen.",
   "mcp.applying": "MCP-Änderung wird angewendet…",
   "mcp.chooseVault": "Tresor auswählen"
 }

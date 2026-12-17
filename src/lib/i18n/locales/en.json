@@ -1220,7 +1220,7 @@
   "mcp.privacy": "Your AI client may send returned notes to its model provider. Other vaults and internal settings are not shared.",
   "mcp.loading": "Checking MCP access…",
   "mcp.failed": "MCP: {error}",
-  "mcp.confirmWrite": "Allow your MCP client to edit notes in “{vault}”? It can change text, titles, tags and pins. Edits use normal saving and history; unsaved drafts block them. Continue only if you trust this client.",
+  "mcp.confirmWrite": "Allow your MCP client to edit notes in “{vault}”? It can create notes and change text, titles, tags and pins. Edits use normal saving and history; unsaved drafts block them. Continue only if you trust this client.",
   "mcp.applying": "Applying an MCP edit…",
   "mcp.chooseVault": "Choose vault"
 }

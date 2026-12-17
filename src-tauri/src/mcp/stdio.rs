@@ -77,7 +77,7 @@ impl ServerHandler for Helper {
                 let (_,markdown)=knowledge::guides().into_iter().find(|(name,_)|*name==topic).ok_or("Unknown feature guide.")?;
                 return Ok(json!({"topic":topic,"markdown":markdown,"writeToolsAvailable":connection.mode==Access::Write}));
             }
-            if request.name=="edit_note"&&connection.mode!=Access::Write{return Err("Editing is disabled for this vault. Enable it explicitly in HelixNotes Settings → Integrations and reconnect your MCP client.".into());}
+            if (request.name=="edit_note"||request.name=="create_note")&&connection.mode!=Access::Write{return Err("Editing is disabled for this vault. Enable it explicitly in HelixNotes Settings → Integrations and reconnect your MCP client.".into());}
             if !knowledge::tools(connection.mode==Access::Write).iter().any(|tool|tool["name"].as_str()==Some(request.name.as_ref())){return Err("Unknown or unauthorized MCP tool.".into());}
             bridge::call(&connection,&request.name,args).await
         }.await;

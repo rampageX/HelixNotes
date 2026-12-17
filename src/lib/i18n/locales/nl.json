@@ -1220,7 +1220,7 @@
   "mcp.privacy": "Je AI-client kan ontvangen notities naar zijn modelprovider sturen. Andere kluizen en interne instellingen worden niet gedeeld.",
   "mcp.loading": "MCP-toegang controleren…",
   "mcp.failed": "MCP: {error}",
-  "mcp.confirmWrite": "Mag je MCP-client notities in ‘{vault}’ bewerken? Hij kan tekst, titels, tags en vastzetten wijzigen. Normaal opslaan en versiegeschiedenis worden gebruikt; niet-opgeslagen concepten blokkeren wijzigingen. Ga alleen verder als je deze client vertrouwt.",
+  "mcp.confirmWrite": "Mag je MCP-client notities in ‘{vault}’ bewerken? Hij kan notities maken en tekst, titels, tags en vastzetten wijzigen. Normaal opslaan en versiegeschiedenis worden gebruikt; niet-opgeslagen concepten blokkeren wijzigingen. Ga alleen verder als je deze client vertrouwt.",
   "mcp.applying": "MCP-wijziging toepassen…",
   "mcp.chooseVault": "Kluis kiezen"
 }

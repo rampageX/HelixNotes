@@ -1220,7 +1220,7 @@
   "mcp.privacy": "O cliente de IA pode enviar as notas recebidas ao provedor do modelo. Outros cofres e configurações internas não são compartilhados.",
   "mcp.loading": "Verificando acesso MCP…",
   "mcp.failed": "MCP: {error}",
-  "mcp.confirmWrite": "Permitir que o cliente MCP edite notas em “{vault}”? Ele poderá alterar texto, títulos, etiquetas e fixações. As alterações usam o salvamento e o histórico normais; rascunhos não salvos as bloqueiam. Continue apenas se confiar neste cliente.",
+  "mcp.confirmWrite": "Permitir que o cliente MCP edite notas em “{vault}”? Ele poderá criar notas e alterar texto, títulos, etiquetas e fixações. As alterações usam o salvamento e o histórico normais; rascunhos não salvos as bloqueiam. Continue apenas se confiar neste cliente.",
   "mcp.applying": "Aplicando uma alteração MCP…",
   "mcp.chooseVault": "Escolher cofre"
 }

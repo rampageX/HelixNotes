@@ -506,3 +506,46 @@ pub fn prepare_edit(
         raw,
     ))
 }
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Create {
+    pub title: String,
+    #[serde(default)]
+    pub body: String,
+    #[serde(default)]
+    pub notebook: String,
+    #[serde(default)]
+    pub tags: Vec<String>,
+}
+
+/// Validates a new note and returns its notebook folder (vault-relative, or None
+/// for the vault root). The folder must already exist; no folders are created.
+pub fn check_create(grant: &Grant, create: &Create) -> Result<Option<String>, String> {
+    let title = &create.title;
+    if title.trim().is_empty() || title.chars().count() > 500 || title.contains(['\n', '\r']) {
+        return Err("Use a non-empty, single-line title of at most 500 characters.".into());
+    }
+    let filename = operations::sanitize_filename(title);
+    if filename.is_empty() || filename.starts_with('.') {
+        return Err("This title cannot be used as a note file name.".into());
+    }
+    if create.tags.len() > 100
+        || create
+            .tags
+            .iter()
+            .any(|tag| tag.is_empty() || tag.len() > 512 || tag.contains(['\n', '\r']))
+    {
+        return Err("Invalid tags.".into());
+    }
+    if create.body.len() > MAX_NOTE {
+        return Err("Body exceeds 2 MiB.".into());
+    }
+    let notebook = create.notebook.trim_matches('/');
+    if notebook.is_empty() {
+        return Ok(None);
+    }
+    resolve(grant, notebook, true)
+        .map_err(|error| format!("{error} The notebook folder must already exist."))?;
+    Ok(Some(notebook.to_string()))
+}

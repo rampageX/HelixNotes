@@ -16,7 +16,7 @@ Use an AI client that supports **local stdio MCP servers**. Web-only clients tha
 
 The helper is part of the HelixNotes executable. Users do **not** need Node.js, pnpm, a Git checkout, a separate helper download or a manually started server.
 
-To allow edits, select **Allow editing** and confirm the warning for the named vault. Reconnect the AI client so it discovers the extra tool. To revoke access, turn the switch off. Saved permissions remain visible and can be disabled even if that vault's storage is unavailable. Forgetting and re-adding a vault does not restore its old grant.
+To allow edits, select **Allow editing** and confirm the warning for the named vault. Reconnect the AI client so it discovers the extra tools. To revoke access, turn the switch off. Saved permissions remain visible and can be disabled even if that vault's storage is unavailable. Forgetting and re-adding a vault does not restore its old grant.
 
 Each connection stays bound to its chosen vault. Switching the main app to another vault does not retarget it. If connecting several vaults, give the copied `mcpServers` entries different names, such as `helixnotes-work` and `helixnotes-personal`; do not overwrite one entry with another.
 
@@ -52,9 +52,10 @@ AppImage configuration uses the persistent outer AppImage, not a temporary mount
 | `search_notes` | Read-only. Bounded, case-insensitive literal search of raw Markdown, including YAML. Not Tantivy query syntax. |
 | `validate_note` | Read-only. Inspect proposed Markdown/frontmatter; explicitly returns `applied: false`. Not an overwrite/conflict check. |
 | `get_feature_guide` | Read-only. App features, frontmatter schema, editing rules, Markdown/tasks, daily templates, Live preview, AI and vault-switching documentation. |
+| `create_note` | Requires explicit editing permission. Creates a new note from a title, an optional Markdown body, tags and an existing notebook folder, through the app's normal new-note path. The app assigns the ID and dates. Never overwrites: a taken name gets a numbered file name (`Plan 1.md`); use the returned path and revision. Does not create folders. |
 | `edit_note` | Requires explicit editing permission. One unique literal body replacement and/or changes to title, tags and pinned state. Requires the exact revision returned by `read_note`. |
 
-`edit_note` does not accept a replacement frontmatter block or changes to IDs, creation dates or arbitrary custom keys. It does not rename files or rewrite backlinks. Title changes are metadata changes, not a rename/refactor tool. There are no create, move, delete, restore, sync, template-writing, decryption or AI-request tools yet. A feature described in a guide is not automatically an executable MCP operation.
+`edit_note` does not accept a replacement frontmatter block or changes to IDs, creation dates or arbitrary custom keys. It does not rename files or rewrite backlinks. Title changes are metadata changes, not a rename/refactor tool. There are no move, delete, restore, sync, template-writing, decryption or AI-request tools yet. A feature described in a guide is not automatically an executable MCP operation.
 
 ## Editing safety and frontmatter
 

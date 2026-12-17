@@ -249,7 +249,27 @@ async fn handle<R: tauri::Runtime>(
     };
     let action = body.get("action").and_then(Value::as_str).unwrap_or("");
     let args = body.get("args").cloned().unwrap_or_else(|| json!({}));
-    let result = if action == "edit_note" {
+    let result = if action == "create_note" {
+        if grant.mode != Access::Write {
+            Err("Editing is disabled for this vault.".into())
+        } else {
+            let create =
+                serde_json::from_value(args).map_err(|_| "Invalid new note arguments.".to_string());
+            drop(grants);
+            match create {
+                Ok(create) => {
+                    let core = core.clone();
+                    let id = grant.id.clone();
+                    let generation = grant.secret.clone();
+                    tokio::spawn(async move { core.create(id, generation, create).await })
+                        .await
+                        .map_err(|_| "Native create worker failed.".to_string())
+                        .and_then(|result| result)
+                }
+                Err(error) => Err(error),
+            }
+        }
+    } else if action == "edit_note" {
         if grant.mode != Access::Write {
             Err("Editing is disabled for this vault.".into())
         } else {
