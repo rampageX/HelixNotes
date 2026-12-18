@@ -102,7 +102,7 @@
 		} else {
 			getInstallType().then(t => {
 				installType.set(t);
-				if (!isManagedInstall(t)) checkForUpdate();
+				// Fork builds are updated manually from GitHub Releases.
 			}).catch(() => {});
 		}
 	});

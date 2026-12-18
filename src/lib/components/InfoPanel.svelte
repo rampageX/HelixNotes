@@ -85,7 +85,7 @@
 	let activeTab = $state<'about' | 'shortcuts'>(isMobile ? 'about' : 'shortcuts');
 	let appVersion = $state('...');
 
-	getVersion().then(v => appVersion = v).catch(() => appVersion = '0.0.0');
+	getVersion().then(v => appVersion = v + '-SVG').catch(() => appVersion = '0.0.0');
 
 	function close() {
 		$showInfo = false;

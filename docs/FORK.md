@@ -12,4 +12,4 @@ For local use, on a clean main checkout run `bash scripts/sync-upstream.sh`. Rev
 
 ## Releases
 
-Use **Release Windows x64** on main with a new `vX.Y.Z-rampage.N` tag. The ZIP contains the standalone Windows x64 executable and original license; GitHub provides matching source archives. The application retains the upstream internal version and updater settings. Use fork Releases for updates, not the upstream updater (which can replace the fork with an official build).
+Use **Release Windows x64** on main with a new `vX.Y.Z-SVG` tag. The ZIP contains the standalone Windows x64 executable and original license; GitHub provides matching source archives. The application displays an SVG suffix and disables in-app update checks. Download updates from fork Releases.

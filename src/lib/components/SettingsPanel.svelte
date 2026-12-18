@@ -39,7 +39,7 @@
 	let appVersion = $state('...');
 
 	async function loadAppVersion() {
-		try { appVersion = await getVersion(); } catch { appVersion = '0.0.0'; }
+		try { appVersion = (await getVersion()) + '-SVG'; } catch { appVersion = '0.0.0'; }
 	}
 	loadAppVersion();
 
@@ -2710,97 +2710,9 @@
 								<p class="update-version">HelixNotes <strong>v{appVersion}</strong></p>
 							</div>
 
-							{#if isManagedInstall($installType)}
 							<div class="settings-section">
-								<h3>{$ui("ui.updates")}</h3>
-								<p class="setting-hint">{$ui("ui.helixnotes_was_installed_through_your_system_package_manager_w_669884")}</p>
+								<a class="import-btn" href="https://github.com/rampageX/HelixNotes/releases" target="_blank" rel="noopener">{'GitHub Releases'}</a>
 							</div>
-							{:else}
-							<div class="settings-section">
-								<h3>{$ui("ui.check_for_updates")}</h3>
-								<button class="import-btn" onclick={handleCheckUpdate} disabled={updateChecking || updateDownloading}>
-									{#if updateChecking}
-										<svg class="spinner-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" opacity="0.25" /><path d="M12 2a10 10 0 019.95 9" /></svg>
-										{$ui("ui.checking")}
-									{:else}
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-											<path d="M21 12a9 9 0 00-9-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
-										</svg>
-										{$ui("ui.check_for_updates")}
-									{/if}
-								</button>
-							</div>
-							{/if}
-
-							{#if updateAvailable}
-								<div class="settings-section">
-									<h3>{$ui("ui.update_available")}</h3>
-									<div class="update-info">
-										<p class="update-new-version">{$ui("ui.version")} <strong>{updateAvailable.version}</strong></p>
-										{#if updateAvailable.date}
-											<p class="update-date">{new Date(updateAvailable.date).toLocaleDateString($locale)}</p>
-										{/if}
-										{#if updateAvailable.body}
-											<div class="update-notes">{updateAvailable.body}</div>
-										{/if}
-									</div>
-									{#if $installType === 'appimage' || $installType === 'windows' || $installType === 'macos'}
-									<button class="update-install-btn" onclick={handleDownloadAndInstall} disabled={updateDownloading}>
-										{#if updateDownloading}
-											<svg class="spinner-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" opacity="0.25" /><path d="M12 2a10 10 0 019.95 9" /></svg>
-											{updateProgress > 0 ? $ui("ui.downloading", { value0: updateProgress }) : $ui("ui.downloading_66f3ac")}
-										{:else}
-											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-												<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-											</svg>
-											{$ui("ui.download_install")}
-										{/if}
-									</button>
-									{#if updateDownloading && updateProgress > 0}
-										<div class="update-progress-bar">
-											<div class="update-progress-fill" style="width: {updateProgress}%"></div>
-										</div>
-									{/if}
-								{:else if $installType === 'deb'}
-									<div class="update-apt-info">
-										<p>{$ui("ui.update_via_your_package_manager")}</p>
-										<code>sudo apt update && sudo apt upgrade helix-notes</code>
-									</div>
-								{:else if $installType === 'aur'}
-									<div class="update-apt-info">
-										<p>{$ui("ui.update_via_your_aur_helper")}</p>
-										<code>yay -Syu helixnotes</code>
-									</div>
-								{:else if $installType === 'android'}
-									<button class="update-install-btn" onclick={() => { openUrl('https://helixnotes.com/#download').catch(() => {}); }}>
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-											<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-										</svg>
-										{$ui("ui.download_from_website")}
-									</button>
-								{:else}
-									<a class="update-install-btn" href="https://gitlab.com/ArkHost/HelixNotes/-/releases" target="_blank" rel="noopener">
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-											<path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-										</svg>
-										{$ui("ui.download")}
-									</a>
-								{/if}
-								</div>
-							{/if}
-
-							{#if updateMessage}
-								<div class="import-result {updateMessage.type}">
-									{#if updateMessage.type === 'success'}
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-									{:else if updateMessage.type === 'error'}
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg>
-									{:else}
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
-									{/if}
-									<span>{updateMessage.text}</span>
-								</div>
-							{/if}
 						</div>
 					{/if}
 				</div>
