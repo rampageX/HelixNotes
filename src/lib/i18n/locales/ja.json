@@ -1227,5 +1227,12 @@
   "mcp.failed": "MCP: {error}",
   "mcp.confirmWrite": "MCP クライアントに「{vault}」のノートの編集を許可しますか？ノートの作成と、テキスト、タイトル、タグ、ピン留めの変更ができるようになります。編集は通常の保存と履歴を使用し、未保存の下書きがある場合はブロックされます。このクライアントを信頼できる場合にのみ続行してください。",
   "mcp.applying": "MCP による編集を適用中…",
-  "mcp.chooseVault": "保管庫を選択"
+  "mcp.chooseVault": "保管庫を選択",
+  "move.noteExistsTitle": "同じ名前のノートがすでにあります",
+  "move.noteExists": "「{notebook}」には「{name}」という名前のノートがすでにあります。置き換えますか？それとも両方残しますか？置き換えられたノートはゴミ箱に移動します。",
+  "move.notesExist": "{count, plural, other {# 件のノート}}が「{notebook}」内のノートと同じ名前です。置き換えますか？それとも両方残しますか？置き換えられたノートはゴミ箱に移動します。",
+  "move.replace": "置き換える",
+  "move.keepBoth": "両方残す",
+  "move.notebookExistsTitle": "同じ名前のノートブックがすでにあります",
+  "move.notebookExists": "その場所には「{name}」という名前のノートブックがすでにあります。どちらかの名前を変更してから、もう一度お試しください。"
 }

@@ -1230,6 +1230,11 @@ pub fn create_notebook(
 }
 
 pub fn delete_note(vault_path: &str, note_path: &str) -> Result<(), String> {
+    trash_note(vault_path, note_path).map(|_| ())
+}
+
+/// Move a note to the trash and return where it went.
+fn trash_note(vault_path: &str, note_path: &str) -> Result<PathBuf, String> {
     let validated = ensure_note_path(vault_path, Path::new(note_path))?;
     let src = validated.as_path();
 
@@ -1245,12 +1250,11 @@ pub fn delete_note(vault_path: &str, note_path: &str) -> Result<(), String> {
     loop {
         let candidate = trash_dir.join(trash_name(&filename));
         match rename_exclusive(src, &candidate) {
-            Ok(()) => break,
+            Ok(()) => return Ok(candidate),
             Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
             Err(error) => return Err(error.to_string()),
         }
     }
-    Ok(())
 }
 
 pub fn delete_notebook(vault_path: &str, notebook_path: &str) -> Result<(), String> {
@@ -2092,10 +2096,36 @@ pub fn rename_notebook(
     Ok((new_path.to_string_lossy().to_string(), links))
 }
 
+/// Returned by a move when the destination already holds an item with the same name, so the
+/// interface can ask what to do instead of showing a raw file system error.
+pub const NOTE_EXISTS: &str = "note_exists";
+pub const NOTEBOOK_EXISTS: &str = "notebook_exists";
+
+/// What to do when a moved note's file name is taken in the destination notebook.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NameConflict {
+    /// Move the existing note to the trash, then move the note in.
+    Replace,
+    /// Move the note under the next free numbered name, as new notes do.
+    KeepBoth,
+}
+
+/// True when `dest` exists and is not `src` itself (a case-only rename on a case-insensitive
+/// volume resolves both to the same item).
+fn taken_by_other(src: &Path, dest: &Path) -> bool {
+    dest != src
+        && dest.symlink_metadata().is_ok()
+        && fs::canonicalize(dest).ok() != fs::canonicalize(src).ok()
+}
+
+/// Move a note into a notebook. A taken file name fails with [`NOTE_EXISTS`] and changes
+/// nothing, unless `on_conflict` says how to resolve it.
 pub fn move_note(
     vault_path: &str,
     note_path: &str,
     dest_notebook: &str,
+    on_conflict: Option<NameConflict>,
 ) -> Result<(String, LinkRewrite), String> {
     let validated = ensure_note_path(vault_path, Path::new(note_path))?;
     let src = validated.as_path();
@@ -2107,9 +2137,39 @@ pub fn move_note(
     }
 
     let filename = src.file_name().unwrap_or_default();
-    let dest = dest_dir.join(filename);
+    let mut dest = dest_dir.join(filename);
 
-    move_note_with_quick_access(vault_path, src, &dest)?;
+    let mut trashed = None;
+    if taken_by_other(src, &dest) {
+        match on_conflict {
+            None => return Err(NOTE_EXISTS.to_string()),
+            Some(NameConflict::KeepBoth) => {
+                let stem = src.file_stem().unwrap_or_default().to_string_lossy();
+                let mut counter = 1;
+                while dest.symlink_metadata().is_ok() {
+                    dest = dest_dir.join(format!("{stem} {counter}.md"));
+                    counter += 1;
+                }
+            }
+            Some(NameConflict::Replace) => {
+                trashed = Some(trash_note(vault_path, &dest.to_string_lossy())?);
+            }
+        }
+    }
+
+    if let Err(error) = move_note_with_quick_access(vault_path, src, &dest) {
+        // Put the replaced note back; if that fails too it stays recoverable in the trash.
+        return Err(match trashed {
+            Some(trashed) => match rename_exclusive(&trashed, &dest) {
+                Ok(()) => error,
+                Err(rollback) => format!(
+                    "{error}; the replaced note remains in the trash at {}: {rollback}",
+                    trashed.display()
+                ),
+            },
+            None => error,
+        });
+    }
     let links = if dest == src {
         LinkRewrite {
             renames: Vec::new(),
@@ -2146,6 +2206,9 @@ pub fn move_notebook(
     // Prevent moving into itself or a descendant
     if dest.starts_with(src) {
         return Err("Cannot move a notebook into itself or its descendants".to_string());
+    }
+    if taken_by_other(src, &dest) {
+        return Err(NOTEBOOK_EXISTS.to_string());
     }
 
     // Destination reservation is performed atomically by move_notebook_with_icons.
@@ -2957,6 +3020,11 @@ fn quick_access_migration(
             updated.get_or_insert_with(|| previous.clone())[index] = mapped;
         }
     }
+    // A note that replaced a favorite would otherwise be listed twice.
+    if let Some(updated) = updated.as_mut() {
+        let mut seen = HashSet::new();
+        updated.retain(|entry| seen.insert(entry.clone()));
+    }
     Ok(updated.map(|updated| (previous, updated)))
 }
 
@@ -3201,6 +3269,7 @@ mod rename_link_tests {
             vault_path,
             root.join("Work/Plan.md").to_str().unwrap(),
             root.join("Archive").to_str().unwrap(),
+            None,
         )
         .unwrap();
         assert!(moved.ends_with("Archive/Plan.md"));
@@ -4316,6 +4385,7 @@ mod tests {
             vault_path,
             &renamed.path,
             root.join("Archive").to_str().unwrap(),
+            None,
         )
         .unwrap()
         .0;
@@ -4396,7 +4466,8 @@ mod tests {
         assert!(super::move_note(
             vault_path,
             note.to_str().unwrap(),
-            root.join("Target").to_str().unwrap()
+            root.join("Target").to_str().unwrap(),
+            None
         )
         .is_err());
         assert!(
@@ -4440,7 +4511,8 @@ mod tests {
         assert!(super::move_note(
             vault_path,
             src.to_str().unwrap(),
-            target_dir.to_str().unwrap()
+            target_dir.to_str().unwrap(),
+            None
         )
         .is_err());
         assert_eq!(
@@ -4462,6 +4534,175 @@ mod tests {
             fs::read_to_string(&trash[0].path).unwrap(),
             "---\ntitle: Source\n---\nSOURCE"
         );
+    }
+
+    fn name_conflict_vault() -> (tempfile::TempDir, std::path::PathBuf, std::path::PathBuf) {
+        let vault = tempfile::tempdir().unwrap();
+        let vault_path = vault.path().to_str().unwrap();
+        super::ensure_vault_structure(vault_path).unwrap();
+        let target = vault.path().join("Target");
+        fs::create_dir(&target).unwrap();
+        let src = vault.path().join("Source.md");
+        fs::write(&src, "---\ntitle: Moved title\n---\nSOURCE").unwrap();
+        fs::write(target.join("Source.md"), "---\ntitle: Source\n---\nTARGET").unwrap();
+        (vault, src, target)
+    }
+
+    #[test]
+    fn move_onto_a_taken_name_without_a_choice_reports_it_and_changes_nothing() {
+        let (vault, src, target) = name_conflict_vault();
+        let vault_path = vault.path().to_str().unwrap();
+        let error = super::move_note(
+            vault_path,
+            src.to_str().unwrap(),
+            target.to_str().unwrap(),
+            None,
+        )
+        .map(|_| ())
+        .unwrap_err();
+        assert_eq!(error, super::NOTE_EXISTS);
+        assert_eq!(
+            fs::read_to_string(&src).unwrap(),
+            "---\ntitle: Moved title\n---\nSOURCE"
+        );
+        assert_eq!(
+            fs::read_to_string(target.join("Source.md")).unwrap(),
+            "---\ntitle: Source\n---\nTARGET"
+        );
+        assert!(super::get_trash_contents(vault_path)
+            .unwrap()
+            .notes
+            .is_empty());
+    }
+
+    #[test]
+    fn replace_moves_the_existing_note_to_the_trash_where_it_can_be_restored() {
+        let (vault, src, target) = name_conflict_vault();
+        let vault_path = vault.path().to_str().unwrap();
+        super::save_quick_access(vault_path, &["Source.md".into(), "Target/Source.md".into()])
+            .unwrap();
+        let (moved, _) = super::move_note(
+            vault_path,
+            src.to_str().unwrap(),
+            target.to_str().unwrap(),
+            Some(super::NameConflict::Replace),
+        )
+        .unwrap();
+        assert_eq!(std::path::Path::new(&moved), target.join("Source.md"));
+        assert!(!src.exists());
+        assert_eq!(
+            fs::read_to_string(&moved).unwrap(),
+            "---\ntitle: Moved title\n---\nSOURCE"
+        );
+        assert_eq!(
+            super::load_quick_access(vault_path).unwrap(),
+            ["Target/Source.md"]
+        );
+
+        let trash = super::get_trash_contents(vault_path).unwrap().notes;
+        assert_eq!(trash.len(), 1);
+        assert_eq!(
+            fs::read_to_string(&trash[0].path).unwrap(),
+            "---\ntitle: Source\n---\nTARGET"
+        );
+        let restored = super::restore_note(vault_path, &trash[0].path, None).unwrap();
+        assert_eq!(
+            std::path::Path::new(&restored),
+            vault.path().join("Source.md")
+        );
+        assert_eq!(
+            fs::read_to_string(&restored).unwrap(),
+            "---\ntitle: Source\n---\nTARGET"
+        );
+    }
+
+    #[test]
+    fn keep_both_moves_under_the_next_numbered_name_and_keeps_the_title() {
+        let (vault, src, target) = name_conflict_vault();
+        let vault_path = vault.path().to_str().unwrap();
+        fs::write(target.join("Source 1.md"), "ONE").unwrap();
+        let (moved, _) = super::move_note(
+            vault_path,
+            src.to_str().unwrap(),
+            target.to_str().unwrap(),
+            Some(super::NameConflict::KeepBoth),
+        )
+        .unwrap();
+        assert_eq!(std::path::Path::new(&moved), target.join("Source 2.md"));
+        assert!(!src.exists());
+        assert_eq!(
+            fs::read_to_string(&moved).unwrap(),
+            "---\ntitle: Moved title\n---\nSOURCE"
+        );
+        assert_eq!(
+            fs::read_to_string(target.join("Source.md")).unwrap(),
+            "---\ntitle: Source\n---\nTARGET"
+        );
+        assert_eq!(
+            fs::read_to_string(target.join("Source 1.md")).unwrap(),
+            "ONE"
+        );
+        assert!(super::get_trash_contents(vault_path)
+            .unwrap()
+            .notes
+            .is_empty());
+    }
+
+    #[test]
+    fn a_free_name_moves_normally_whatever_the_conflict_choice() {
+        let (vault, _, target) = name_conflict_vault();
+        let vault_path = vault.path().to_str().unwrap();
+        for (name, choice) in [
+            ("Plain", None),
+            ("Replaced", Some(super::NameConflict::Replace)),
+            ("Both", Some(super::NameConflict::KeepBoth)),
+        ] {
+            let note = vault.path().join(format!("{name}.md"));
+            fs::write(&note, name).unwrap();
+            let (moved, _) = super::move_note(
+                vault_path,
+                note.to_str().unwrap(),
+                target.to_str().unwrap(),
+                choice,
+            )
+            .unwrap();
+            assert_eq!(
+                std::path::Path::new(&moved),
+                target.join(format!("{name}.md"))
+            );
+            assert_eq!(fs::read_to_string(&moved).unwrap(), name);
+        }
+        assert!(super::get_trash_contents(vault_path)
+            .unwrap()
+            .notes
+            .is_empty());
+    }
+
+    #[test]
+    fn moving_a_notebook_onto_a_taken_name_reports_it_and_changes_nothing() {
+        let vault = tempfile::tempdir().unwrap();
+        let root = vault.path();
+        let vault_path = root.to_str().unwrap();
+        super::ensure_vault_structure(vault_path).unwrap();
+        fs::create_dir_all(root.join("Book")).unwrap();
+        fs::create_dir_all(root.join("Target/Book")).unwrap();
+        fs::write(root.join("Book/Note.md"), "NOTE").unwrap();
+        let error = super::move_notebook(
+            vault_path,
+            root.join("Book").to_str().unwrap(),
+            root.join("Target").to_str().unwrap(),
+        )
+        .map(|_| ())
+        .unwrap_err();
+        assert_eq!(error, super::NOTEBOOK_EXISTS);
+        assert_eq!(
+            fs::read_to_string(root.join("Book/Note.md")).unwrap(),
+            "NOTE"
+        );
+        assert!(fs::read_dir(root.join("Target/Book"))
+            .unwrap()
+            .next()
+            .is_none());
     }
 
     #[test]
