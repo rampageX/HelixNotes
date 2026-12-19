@@ -10029,6 +10029,21 @@
 		border-radius: 4px;
 	}
 
+	/* Desktop: overlay the label left of the buttons instead of adding it to the row. In a narrow
+	   pane the added width made the toolbar wrap, so the note jumped down and back up on every save. */
+	.editor-container:not(.mobile) .toolbar-actions {
+		position: relative;
+	}
+
+	.editor-container:not(.mobile) .save-indicator {
+		position: absolute;
+		right: calc(100% + 8px);
+		top: 50%;
+		transform: translateY(-50%);
+		white-space: nowrap;
+		pointer-events: none;
+	}
+
 	.save-error {
 		display: flex;
 		align-items: center;
