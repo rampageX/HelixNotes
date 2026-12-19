@@ -245,6 +245,8 @@ pub struct AppConfig {
     pub show_daily_notes: bool,
     #[serde(default = "default_true")]
     pub show_trash: bool,
+    #[serde(default = "default_true")]
+    pub show_note_counts: bool,
     #[serde(default)]
     pub backup_enabled: bool,
     #[serde(default = "default_backup_frequency")]
@@ -405,6 +407,7 @@ impl Default for AppConfig {
             show_tasks: true,
             show_daily_notes: true,
             show_trash: true,
+            show_note_counts: true,
             backup_enabled: false,
             backup_frequency: "24h".to_string(),
             backup_max_count: 10,
@@ -709,6 +712,18 @@ mod startup_view_tests {
         let config: AppConfig = serde_json::from_value(value).unwrap();
 
         assert!(!config.show_note_switcher);
+    }
+
+    #[test]
+    fn note_counts_stay_visible_for_new_and_existing_configs() {
+        let config = AppConfig::default();
+        assert!(config.show_note_counts);
+
+        let mut value = serde_json::to_value(config).unwrap();
+        value.as_object_mut().unwrap().remove("show_note_counts");
+        let config: AppConfig = serde_json::from_value(value).unwrap();
+
+        assert!(config.show_note_counts);
     }
 
     #[test]

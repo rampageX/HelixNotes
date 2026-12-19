@@ -427,6 +427,10 @@ export async function setSpellcheck(enabled: boolean): Promise<void> {
   return invoke('set_spellcheck', { enabled });
 }
 
+export async function setShowNoteCounts(enabled: boolean): Promise<void> {
+  return invoke('set_show_note_counts', { enabled });
+}
+
 export async function setGeneralSettings(
   compactNotes: boolean,
   timeFormat: string,
