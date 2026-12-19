@@ -1222,5 +1222,12 @@
   "mcp.failed": "MCP : {error}",
   "mcp.confirmWrite": "Autoriser votre client MCP à modifier les notes de « {vault} » ? Il pourra créer des notes et changer le texte, les titres, les étiquettes et l’épinglage. Les changements utilisent l’enregistrement et l’historique habituels ; les brouillons non enregistrés les bloquent. Continuez uniquement si vous faites confiance à ce client.",
   "mcp.applying": "Application d’une modification MCP…",
-  "mcp.chooseVault": "Choisir un coffre"
+  "mcp.chooseVault": "Choisir un coffre",
+  "move.noteExistsTitle": "Une note portant ce nom existe déjà",
+  "move.noteExists": "« {notebook} » contient déjà une note nommée « {name} ». La remplacer ou conserver les deux notes ? Une note remplacée est placée dans la Corbeille.",
+  "move.notesExist": "{count, plural, one {# note porte} other {# notes portent}} le même nom qu''une note de « {notebook} ». Les remplacer ou conserver les deux ? Les notes remplacées sont placées dans la Corbeille.",
+  "move.replace": "Remplacer",
+  "move.keepBoth": "Conserver les deux",
+  "move.notebookExistsTitle": "Un carnet portant ce nom existe déjà",
+  "move.notebookExists": "Un carnet nommé « {name} » existe déjà à cet endroit. Renommez l''un des deux, puis réessayez."
 }

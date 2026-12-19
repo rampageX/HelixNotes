@@ -1222,5 +1222,12 @@
   "mcp.failed": "MCP: {error}",
   "mcp.confirmWrite": "¿Permitir que tu cliente MCP edite notas en «{vault}»? Podrá crear notas y cambiar texto, títulos, etiquetas y elementos fijados. Se usan el guardado y el historial normales; los borradores sin guardar bloquean los cambios. Continúa solo si confías en este cliente.",
   "mcp.applying": "Aplicando un cambio MCP…",
-  "mcp.chooseVault": "Elegir bóveda"
+  "mcp.chooseVault": "Elegir bóveda",
+  "move.noteExistsTitle": "Ya existe una nota con este nombre",
+  "move.noteExists": "«{notebook}» ya tiene una nota llamada «{name}». ¿Reemplazarla o conservar ambas notas? La nota reemplazada se mueve a la Papelera.",
+  "move.notesExist": "{count, plural, one {# nota tiene} other {# notas tienen}} el mismo nombre que una nota de «{notebook}». ¿Reemplazarlas o conservar ambas? Las notas reemplazadas se mueven a la Papelera.",
+  "move.replace": "Reemplazar",
+  "move.keepBoth": "Conservar ambas",
+  "move.notebookExistsTitle": "Ya existe un cuaderno con este nombre",
+  "move.notebookExists": "Ya hay un cuaderno llamado «{name}» en ese lugar. Cambia el nombre de uno de ellos y vuelve a intentarlo."
 }

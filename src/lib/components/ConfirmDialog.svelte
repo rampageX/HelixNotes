@@ -5,16 +5,22 @@
 		message,
 		confirmLabel,
 		cancelLabel,
+		altLabel,
 		mobile = false,
 		onconfirm,
+		onalt,
 		oncancel
 	}: {
 		title: string;
 		message: string;
-		confirmLabel: string;
+		/** Without a confirm action the dialog only informs, with the cancel button to close it. */
+		confirmLabel?: string;
 		cancelLabel: string;
+		/** Optional non-destructive third choice, shown between cancel and confirm. */
+		altLabel?: string;
 		mobile?: boolean;
-		onconfirm: () => void;
+		onconfirm?: () => void;
+		onalt?: () => void;
 		oncancel: () => void;
 	} = $props();
 
@@ -36,7 +42,8 @@
 		<p id="delete-confirm-message">{message}</p>
 		<div class="delete-confirm-actions">
 			<button class="delete-confirm-cancel" bind:this={cancelButton} onclick={oncancel}>{cancelLabel}</button>
-			<button class="delete-confirm-btn" onclick={onconfirm}>{confirmLabel}</button>
+			{#if altLabel && onalt}<button class="delete-confirm-alt" onclick={onalt}>{altLabel}</button>{/if}
+			{#if confirmLabel && onconfirm}<button class="delete-confirm-btn" onclick={onconfirm}>{confirmLabel}</button>{/if}
 		</div>
 	</div>
 </div>
@@ -77,11 +84,13 @@
 
 	.delete-confirm-actions {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 8px;
 		justify-content: flex-end;
 	}
 
-	.delete-confirm-cancel {
+	.delete-confirm-cancel,
+	.delete-confirm-alt {
 		padding: 6px 14px;
 		border: 1px solid var(--border-color);
 		border-radius: 6px;
@@ -91,7 +100,8 @@
 		cursor: pointer;
 	}
 
-	.delete-confirm-cancel:hover {
+	.delete-confirm-cancel:hover,
+	.delete-confirm-alt:hover {
 		background: var(--bg-hover);
 	}
 
@@ -124,6 +134,7 @@
 	}
 
 	.delete-confirm.mobile .delete-confirm-cancel,
+	.delete-confirm.mobile .delete-confirm-alt,
 	.delete-confirm.mobile .delete-confirm-btn {
 		padding: 10px 20px;
 		font-size: 14px;

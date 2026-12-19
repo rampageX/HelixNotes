@@ -1222,5 +1222,12 @@
   "mcp.failed": "MCP: {error}",
   "mcp.confirmWrite": "Consentire al client MCP di modificare le note in «{vault}»? Potrà creare note e cambiare testo, titoli, etichette e note fissate. Le modifiche usano il normale salvataggio e la cronologia; le bozze non salvate le bloccano. Continua solo se ti fidi di questo client.",
   "mcp.applying": "Applicazione di una modifica MCP…",
-  "mcp.chooseVault": "Scegli archivio"
+  "mcp.chooseVault": "Scegli archivio",
+  "move.noteExistsTitle": "Esiste già una nota con questo nome",
+  "move.noteExists": "«{notebook}» contiene già una nota chiamata «{name}». Sostituirla o mantenere entrambe le note? La nota sostituita viene spostata nel Cestino.",
+  "move.notesExist": "{count, plural, one {# nota ha} other {# note hanno}} lo stesso nome di una nota in «{notebook}». Sostituirle o mantenere entrambe? Le note sostituite vengono spostate nel Cestino.",
+  "move.replace": "Sostituisci",
+  "move.keepBoth": "Mantieni entrambe",
+  "move.notebookExistsTitle": "Esiste già un taccuino con questo nome",
+  "move.notebookExists": "In quella posizione c''è già un taccuino chiamato «{name}». Rinominane uno e riprova."
 }

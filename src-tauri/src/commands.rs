@@ -1254,6 +1254,7 @@ pub async fn move_note<R: Runtime>(
     vault_path: String,
     note_path: String,
     dest_notebook: String,
+    on_conflict: Option<operations::NameConflict>,
 ) -> Result<String, String> {
     let search = state.vault_snapshot(&vault_path)?;
     let max_versions = state
@@ -1264,7 +1265,8 @@ pub async fn move_note<R: Runtime>(
     let _write_guard = state.note_save.lock().await;
     let vault_path = vault_path.as_str();
 
-    let (new_full_path, links) = operations::move_note(vault_path, &note_path, &dest_notebook)?;
+    let (new_full_path, links) =
+        operations::move_note(vault_path, &note_path, &dest_notebook, on_conflict)?;
     emit_path_move(&app, vault_path, &note_path, &new_full_path, None);
     announce_rewritten_links(&app, vault_path, &links, max_versions);
 
@@ -5869,6 +5871,7 @@ mod mutation_order_tests {
             vault_path.clone(),
             entry.path.clone(),
             archive.to_string_lossy().into_owned(),
+            None,
         ));
         assert!(moving.as_mut().now_or_never().is_none());
         operations::save_note(

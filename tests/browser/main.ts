@@ -2,7 +2,10 @@ import { mount } from 'svelte';
 import LivePreviewHarness from './LivePreviewHarness.svelte';
 
 const fixture = new URLSearchParams(location.search).get('fixture');
-if (fixture === 'vault' || fixture === 'preference' || fixture === 'mcp' || fixture === 'mcp-editor' || fixture === 'typewriter' || fixture === 'roundtrip') {
+if (fixture === 'confirm') {
+	const { default: ConfirmDialogHarness } = await import('./ConfirmDialogHarness.svelte');
+	mount(ConfirmDialogHarness, { target: document.getElementById('app')! });
+} else if (fixture === 'vault' || fixture === 'preference' || fixture === 'mcp' || fixture === 'mcp-editor' || fixture === 'typewriter' || fixture === 'roundtrip') {
 	Object.assign(window, {
 		__TAURI_INTERNALS__: { metadata: { currentWindow: { label: 'main' }, currentWebview: { label: 'main' } },
 			transformCallback: () => 1, unregisterCallback: () => {}, invoke: async () => undefined },

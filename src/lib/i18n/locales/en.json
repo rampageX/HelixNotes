@@ -1222,5 +1222,12 @@
   "mcp.failed": "MCP: {error}",
   "mcp.confirmWrite": "Allow your MCP client to edit notes in “{vault}”? It can create notes and change text, titles, tags and pins. Edits use normal saving and history; unsaved drafts block them. Continue only if you trust this client.",
   "mcp.applying": "Applying an MCP edit…",
-  "mcp.chooseVault": "Choose vault"
+  "mcp.chooseVault": "Choose vault",
+  "move.noteExistsTitle": "A note with this name already exists",
+  "move.noteExists": "“{notebook}” already has a note named “{name}”. Replace it, or keep both notes? A replaced note goes to the Trash.",
+  "move.notesExist": "{count, plural, one {# note has} other {# notes have}} the same name as a note in “{notebook}”. Replace them, or keep both? Replaced notes go to the Trash.",
+  "move.replace": "Replace",
+  "move.keepBoth": "Keep both",
+  "move.notebookExistsTitle": "A notebook with this name already exists",
+  "move.notebookExists": "There is already a notebook named “{name}” there. Rename one of them, then try again."
 }
