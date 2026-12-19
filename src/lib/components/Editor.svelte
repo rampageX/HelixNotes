@@ -203,7 +203,7 @@
 			scheduleOutline();
 			scheduleOutlineActive();
 		}
-	}, { paste: handleFilePaste, drop: handleFileDrop, scroll: scheduleOutlineActive });
+	}, { paste: (event) => handleFilePaste(event, true), drop: handleFileDrop, scroll: scheduleOutlineActive });
 	$effect(() => {
 		source.setSpellcheck(spellcheck);
 		// The rich editor reads its attributes again on a state update; no transaction is needed.
@@ -7383,7 +7383,8 @@
 		return true;
 	}
 
-	function handleFilePaste(event: ClipboardEvent): boolean {
+	/** `source`: the paste is in the Markdown source/Live Preview editor, which pastes text itself. */
+	function handleFilePaste(event: ClipboardEvent, source = false): boolean {
 		const items = event.clipboardData?.items;
 		if (!items) return false;
 		for (const item of Array.from(items)) {
@@ -7408,7 +7409,9 @@
 			insertClipboardImage();
 			return true;
 		}
-		return pasteMarkdown(event, hasText, html);
+		// Rendering pasted Markdown is for the rich editor only. In source mode it would insert the
+		// text into the hidden rich editor, so nothing appeared (pasting an image link did nothing).
+		return source ? false : pasteMarkdown(event, hasText, html);
 	}
 
 	/**
