@@ -42,6 +42,8 @@
 		if (!editor || initialized) return;
 		initialized = true;
 		editor.loadNote(note.path, content);
+		// `bare`: only load the note, as the app does for the first note (no later mode or edit-state change).
+		if (params.has('bare')) return;
 		void tick().then(() => {
 			selectEditorMode(mode);
 			readOnly.set(false);

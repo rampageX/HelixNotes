@@ -2260,6 +2260,19 @@
 		return DecorationSet.create(doc, decos);
 	}
 
+	// Editor element attributes as a plugin prop: ProseMirror reads it again on every state update
+	// (spellcheck changes live). Not editorProps.attributes: TipTap spreads that into an object when it
+	// creates the view, which drops a function, so the first note opened lost these (no mobile padding).
+	const EditorAttributes = Extension.create({
+		name: 'editorAttributes',
+		addProseMirrorPlugins() {
+			return [new Plugin({
+				key: new PluginKey('editorAttributes'),
+				props: { attributes: () => ({ class: 'editor-content', spellcheck: spellcheck ? 'true' : 'false' }) },
+			})];
+		},
+	});
+
 	const ColorSwatch = Extension.create({
 		name: 'colorSwatch',
 		addProseMirrorPlugins() {
@@ -5916,11 +5929,11 @@
 					TargetRevealExtension,
 					ColorSwatch,
 				TaskMetaDim,
+				EditorAttributes,
 				...($appConfig?.enable_wiki_links ? [WikiLink, WikiLinkAutocomplete] : []),
 			],
 			content: html,
 			editorProps: {
-				attributes: () => ({ class: 'editor-content', spellcheck: spellcheck ? 'true' : 'false' }),
 				handleDOMEvents: {
 					// Prevent focus-caused scroll jumps when clicking details toggle buttons.
 					// Pre-focusing with preventScroll means TipTap's focus() call sees
