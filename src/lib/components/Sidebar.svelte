@@ -82,6 +82,9 @@
 		$appConfig?.show_trash !== false
 	);
 
+	// Note counts next to notebooks and tags; a config without the key keeps them visible.
+	const showNoteCounts = $derived($appConfig?.show_note_counts !== false);
+
 	let editingNotebook = $state<string | null>(null);
 	let editValue = $state('');
 	let renameInput: HTMLInputElement | null = $state(null);
@@ -991,7 +994,7 @@
 						<path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
 					</svg>
 					</span>
-					<span class="notebook-name">{$ui("ui.unfiled_notes")} <span class="notebook-count">{$rootNoteCount}</span></span>
+					<span class="notebook-name">{$ui("ui.unfiled_notes")} {#if showNoteCounts}<span class="notebook-count">{$rootNoteCount}</span>{/if}</span>
 					</button>
 				{/if}
 				{#each sortedNotebooks as nb (nb.path)}
@@ -1002,7 +1005,7 @@
 				<div class="tags-section-inline">
 					<button class="section-header" onclick={() => tagsCollapsed = !tagsCollapsed}>
 						<span class="section-title">{$ui("ui.tags_848eed")}</span>
-						<span class="tag-count" style="margin-left: auto">{$tags.length}</span>
+						{#if showNoteCounts}<span class="tag-count" style="margin-left: auto">{$tags.length}</span>{/if}
 					</button>
 					{#if !tagsCollapsed}
 						<div class="tag-list">
@@ -1019,7 +1022,7 @@
 			<div class="tags-section">
 				<button class="section-header" onclick={() => tagsCollapsed = !tagsCollapsed}>
 					<span class="section-title">{$ui("ui.tags_848eed")}</span>
-					<span class="tag-count" style="margin-left: auto">{$tags.length}</span>
+					{#if showNoteCounts}<span class="tag-count" style="margin-left: auto">{$tags.length}</span>{/if}
 				</button>
 				{#if !tagsCollapsed}
 					<div class="tag-list">
@@ -1222,7 +1225,7 @@
 			<span class="tag-label-slot">
 				<TagLabel name={tag} size={isMobile ? 16 : 14} />
 			</span>
-			<span class="tag-count">{count}</span>
+			{#if showNoteCounts}<span class="tag-count">{count}</span>{/if}
 		</button>
 		{#if isMobile}
 			<button
@@ -1350,7 +1353,7 @@
 			</svg>
 		{/if}
 		</span>
-			<span class="notebook-name">{nb.name} <span class="notebook-count">{nb.note_count}</span></span>
+			<span class="notebook-name">{nb.name} {#if showNoteCounts}<span class="notebook-count">{nb.note_count}</span>{/if}</span>
 			{#if $notebookSortMode === 'manual'}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<span

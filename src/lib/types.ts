@@ -150,6 +150,7 @@ export interface AppConfig {
   show_tasks: boolean;
   show_daily_notes: boolean;
   show_trash: boolean;
+  show_note_counts: boolean;
   backup_enabled: boolean;
   backup_frequency: string;
   backup_max_count: number;

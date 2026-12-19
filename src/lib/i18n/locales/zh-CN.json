@@ -581,6 +581,8 @@
   "ui.show_tasks": "显示任务",
   "ui.show_daily_notes": "显示每日笔记",
   "ui.show_trash": "显示回收站",
+  "ui.show_note_counts": "显示笔记数量",
+  "ui.show_note_counts_description": "在侧边栏的笔记本和标签旁显示笔记数量。",
   "ui.show_note_switcher_in_title_bar": "在标题栏显示笔记切换器",
   "ui.show_recent_and_quick_access_notes_in_the_title_bar": "在标题栏显示最近笔记和快速访问笔记。",
   "ui.startup": "启动",

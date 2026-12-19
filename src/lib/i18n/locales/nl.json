@@ -561,6 +561,8 @@
   "ui.show_tasks": "Taken tonen",
   "ui.show_daily_notes": "Dagnotities tonen",
   "ui.show_trash": "Prullenbak tonen",
+  "ui.show_note_counts": "Aantal notities tonen",
+  "ui.show_note_counts_description": "Toon het aantal notities naast notitieboeken en tags in de zijbalk.",
   "ui.show_note_switcher_in_title_bar": "Notitiewisselaar in titelbalk tonen",
   "ui.show_recent_and_quick_access_notes_in_the_title_bar": "Toon recente notities en snelle toegang in de titelbalk.",
   "ui.startup": "Opstarten",

@@ -581,6 +581,8 @@
   "ui.show_tasks": "Show Tasks",
   "ui.show_daily_notes": "Show Daily Notes",
   "ui.show_trash": "Show Trash",
+  "ui.show_note_counts": "Show note counts",
+  "ui.show_note_counts_description": "Show the number of notes next to notebooks and tags in the sidebar.",
   "ui.show_note_switcher_in_title_bar": "Show note switcher in title bar",
   "ui.show_recent_and_quick_access_notes_in_the_title_bar": "Show recent and Quick Access notes in the title bar.",
   "ui.startup": "Startup",

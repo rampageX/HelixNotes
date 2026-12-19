@@ -262,6 +262,7 @@ pub fn run() {
             commands::set_new_note_editor_mode,
             commands::set_typewriter_scrolling,
             commands::set_spellcheck,
+            commands::set_show_note_counts,
             commands::get_quick_access,
             commands::add_quick_access,
             commands::remove_quick_access,

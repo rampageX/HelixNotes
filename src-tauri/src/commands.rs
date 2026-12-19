@@ -2639,6 +2639,16 @@ pub fn set_typewriter_scrolling(state: State<'_, AppState>, enabled: bool) -> Re
     Ok(())
 }
 
+#[tauri::command]
+pub fn set_show_note_counts(state: State<'_, AppState>, enabled: bool) -> Result<(), String> {
+    let mut config = state.config.lock().map_err(|error| error.to_string())?;
+    let mut next = config.clone();
+    next.show_note_counts = enabled;
+    save_app_config(&next)?;
+    *config = next;
+    Ok(())
+}
+
 /// Dictionary names for the native spell checker, from the system languages in order of
 /// preference: `en-US` and `de_DE.UTF-8` become `en_US` and `de_DE`. English is always offered.
 #[cfg(any(target_os = "linux", test))]
