@@ -561,6 +561,8 @@
   "ui.show_tasks": "Mostrar tareas",
   "ui.show_daily_notes": "Mostrar notas diarias",
   "ui.show_trash": "Mostrar papelera",
+  "ui.show_note_counts": "Mostrar número de notas",
+  "ui.show_note_counts_description": "Muestra el número de notas junto a los cuadernos y las etiquetas en la barra lateral.",
   "ui.show_note_switcher_in_title_bar": "Mostrar selector de notas en el título",
   "ui.show_recent_and_quick_access_notes_in_the_title_bar": "Mostrar notas recientes y acceso rápido en la barra de título.",
   "ui.startup": "Inicio",
@@ -1004,6 +1006,9 @@
   "ui.research": "Investigación",
   "ui.study": "Estudio",
   "ui.archive": "Archivo",
+  "ui.layers": "Capas",
+  "ui.folders": "Carpetas",
+  "ui.subfolders": "Subcarpetas",
   "ui.globe": "Globo",
   "ui.travel": "Viajes",
   "ui.creative": "Creatividad",
@@ -1222,5 +1227,12 @@
   "mcp.failed": "MCP: {error}",
   "mcp.confirmWrite": "¿Permitir que tu cliente MCP edite notas en «{vault}»? Podrá crear notas y cambiar texto, títulos, etiquetas y elementos fijados. Se usan el guardado y el historial normales; los borradores sin guardar bloquean los cambios. Continúa solo si confías en este cliente.",
   "mcp.applying": "Aplicando un cambio MCP…",
-  "mcp.chooseVault": "Elegir bóveda"
+  "mcp.chooseVault": "Elegir bóveda",
+  "move.noteExistsTitle": "Ya existe una nota con este nombre",
+  "move.noteExists": "«{notebook}» ya tiene una nota llamada «{name}». ¿Reemplazarla o conservar ambas notas? La nota reemplazada se mueve a la Papelera.",
+  "move.notesExist": "{count, plural, one {# nota tiene} other {# notas tienen}} el mismo nombre que una nota de «{notebook}». ¿Reemplazarlas o conservar ambas? Las notas reemplazadas se mueven a la Papelera.",
+  "move.replace": "Reemplazar",
+  "move.keepBoth": "Conservar ambas",
+  "move.notebookExistsTitle": "Ya existe un cuaderno con este nombre",
+  "move.notebookExists": "Ya hay un cuaderno llamado «{name}» en ese lugar. Cambia el nombre de uno de ellos y vuelve a intentarlo."
 }

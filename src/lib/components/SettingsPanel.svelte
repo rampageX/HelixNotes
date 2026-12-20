@@ -7,7 +7,7 @@
 	import DailyNoteTemplate from './DailyNoteTemplate.svelte';
 	import NewNoteEditorSetting from './NewNoteEditorSetting.svelte';
 	import { newNoteEditorMode, type EditorMode } from '$lib/editor/mode';
-	import { setNewNoteEditorMode, setTypewriterScrolling, setSpellcheck } from '$lib/api';
+	import { setNewNoteEditorMode, setTypewriterScrolling, setSpellcheck, setShowNoteCounts } from '$lib/api';
 	import AiModelPicker from './AiModelPicker.svelte';
 	import { showSettings, syncState, theme, resolvedTheme, appConfig, platformIsMobile, activeVaultConfig, updateAvailable as globalUpdateAvailable, updateObj as globalUpdateObj, installType, settingsTab, vaultReady, androidApkUrl, checkForUpdateMobile, notebookSortMode, isManagedInstall, customThemes } from '$lib/stores/app';
 	import { setTheme, setSystemThemes, setAccentColor, setFontSize, setScrollToChangeFontSize, setFontFamily, setLineHeight, setUiScale, setContentWidth, setGeneralSettings, importObsidian, createBackup, listBackups, restoreBackup, deleteBackup, setBackupSettings, setAiSettings, testAiConnection, setSyncSettings, testSyncConnection, syncNow, saveCustomTheme, deleteCustomTheme, exportCustomTheme, importCustomThemes, getVaultStats, findOrphanedAttachments, trashOrphanedAttachments } from '$lib/api';
@@ -993,6 +993,23 @@
 			savingSpellcheck = false;
 		}
 	}
+	const showNoteCounts = $derived($appConfig?.show_note_counts ?? true);
+	let savingShowNoteCounts = $state(false);
+	let showNoteCountsError = $state('');
+	async function toggleShowNoteCounts() {
+		if (savingShowNoteCounts) return;
+		const enabled = !showNoteCounts;
+		savingShowNoteCounts = true;
+		showNoteCountsError = '';
+		try {
+			await setShowNoteCounts(enabled);
+			appConfig.update(config => config ? { ...config, show_note_counts: enabled } : config);
+		} catch (error) {
+			showNoteCountsError = String(error);
+		} finally {
+			savingShowNoteCounts = false;
+		}
+	}
 	const newNoteMode = $derived(newNoteEditorMode($appConfig));
 	async function saveNewNoteMode(mode: EditorMode) {
 		await setNewNoteEditorMode(mode);
@@ -1443,6 +1460,20 @@
 									<button class="option-btn" class:active={$notebookSortMode === 'alphabetical'} onclick={() => { $notebookSortMode = 'alphabetical'; }}>{$ui("ui.alphabetical")}</button>
 									<button class="option-btn" class:active={$notebookSortMode === 'manual'} onclick={() => { $notebookSortMode = 'manual'; }}>{$ui("ui.manual")}</button>
 								</div>
+								<label class="setting-toggle" style="margin-top: 12px;">
+									<span class="setting-label">
+										<span class="setting-name">{$ui("ui.show_note_counts")}</span>
+										<span class="setting-desc">{$ui("ui.show_note_counts_description")}</span>
+									</span>
+									<button type="button" class="toggle-switch" class:on={showNoteCounts} role="switch"
+										aria-checked={showNoteCounts} aria-label={$ui("ui.show_note_counts")}
+										disabled={savingShowNoteCounts} onclick={toggleShowNoteCounts}>
+										<span class="toggle-knob"></span>
+									</button>
+								</label>
+								{#if showNoteCountsError}
+									<p class="setting-desc" role="alert">{$ui("ui.save_failed")} {showNoteCountsError}</p>
+								{/if}
 							</div>
 
 							{#if !isMobile}

@@ -561,6 +561,8 @@
   "ui.show_tasks": "Mostrar tarefas",
   "ui.show_daily_notes": "Mostrar notas diárias",
   "ui.show_trash": "Mostrar lixeira",
+  "ui.show_note_counts": "Mostrar número de notas",
+  "ui.show_note_counts_description": "Mostra o número de notas ao lado dos cadernos e marcadores na barra lateral.",
   "ui.show_note_switcher_in_title_bar": "Mostrar seletor de notas na barra de título",
   "ui.show_recent_and_quick_access_notes_in_the_title_bar": "Mostrar notas recentes e acesso rápido na barra de título.",
   "ui.startup": "Inicialização",
@@ -1004,6 +1006,9 @@
   "ui.research": "Pesquisa",
   "ui.study": "Estudo",
   "ui.archive": "Arquivo",
+  "ui.layers": "Camadas",
+  "ui.folders": "Pastas",
+  "ui.subfolders": "Subpastas",
   "ui.globe": "Globo",
   "ui.travel": "Viagens",
   "ui.creative": "Criatividade",
@@ -1222,5 +1227,12 @@
   "mcp.failed": "MCP: {error}",
   "mcp.confirmWrite": "Permitir que o cliente MCP edite notas em “{vault}”? Ele poderá criar notas e alterar texto, títulos, etiquetas e fixações. As alterações usam o salvamento e o histórico normais; rascunhos não salvos as bloqueiam. Continue apenas se confiar neste cliente.",
   "mcp.applying": "Aplicando uma alteração MCP…",
-  "mcp.chooseVault": "Escolher cofre"
+  "mcp.chooseVault": "Escolher cofre",
+  "move.noteExistsTitle": "Já existe uma nota com este nome",
+  "move.noteExists": "“{notebook}” já tem uma nota chamada “{name}”. Substituir ou manter as duas notas? A nota substituída vai para a Lixeira.",
+  "move.notesExist": "{count, plural, one {# nota tem} other {# notas têm}} o mesmo nome de uma nota em “{notebook}”. Substituir ou manter as duas? As notas substituídas vão para a Lixeira.",
+  "move.replace": "Substituir",
+  "move.keepBoth": "Manter as duas",
+  "move.notebookExistsTitle": "Já existe um caderno com este nome",
+  "move.notebookExists": "Já existe um caderno chamado “{name}” nesse local. Renomeie um deles e tente de novo."
 }

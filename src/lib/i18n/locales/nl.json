@@ -561,6 +561,8 @@
   "ui.show_tasks": "Taken tonen",
   "ui.show_daily_notes": "Dagnotities tonen",
   "ui.show_trash": "Prullenbak tonen",
+  "ui.show_note_counts": "Aantal notities tonen",
+  "ui.show_note_counts_description": "Toon het aantal notities naast notitieboeken en tags in de zijbalk.",
   "ui.show_note_switcher_in_title_bar": "Notitiewisselaar in titelbalk tonen",
   "ui.show_recent_and_quick_access_notes_in_the_title_bar": "Toon recente notities en snelle toegang in de titelbalk.",
   "ui.startup": "Opstarten",
@@ -1004,6 +1006,9 @@
   "ui.research": "Onderzoek",
   "ui.study": "Studie",
   "ui.archive": "Archief",
+  "ui.layers": "Lagen",
+  "ui.folders": "Mappen",
+  "ui.subfolders": "Submappen",
   "ui.globe": "Wereldbol",
   "ui.travel": "Reizen",
   "ui.creative": "Creatief",
@@ -1222,5 +1227,12 @@
   "mcp.failed": "MCP: {error}",
   "mcp.confirmWrite": "Mag je MCP-client notities in ‘{vault}’ bewerken? Hij kan notities maken en tekst, titels, tags en vastzetten wijzigen. Normaal opslaan en versiegeschiedenis worden gebruikt; niet-opgeslagen concepten blokkeren wijzigingen. Ga alleen verder als je deze client vertrouwt.",
   "mcp.applying": "MCP-wijziging toepassen…",
-  "mcp.chooseVault": "Kluis kiezen"
+  "mcp.chooseVault": "Kluis kiezen",
+  "move.noteExistsTitle": "Er bestaat al een notitie met deze naam",
+  "move.noteExists": "‘{notebook}’ bevat al een notitie met de naam ‘{name}’. Vervangen of beide notities behouden? Een vervangen notitie gaat naar de prullenbak.",
+  "move.notesExist": "{count, plural, one {# notitie heeft} other {# notities hebben}} dezelfde naam als een notitie in ‘{notebook}’. Vervangen of beide behouden? Vervangen notities gaan naar de prullenbak.",
+  "move.replace": "Vervangen",
+  "move.keepBoth": "Beide behouden",
+  "move.notebookExistsTitle": "Er bestaat al een notitieboek met deze naam",
+  "move.notebookExists": "Daar staat al een notitieboek met de naam ‘{name}’. Geef een van beide een andere naam en probeer het opnieuw."
 }

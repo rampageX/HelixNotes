@@ -2,6 +2,7 @@ import { convertFileSrc, invoke } from "@tauri-apps/api/core";
 import type { Language } from './i18n/core';
 import type { EditorMode } from './editor/mode';
 import type { ExternalNoteReference } from "./editor/externalNote";
+import type { NameConflictChoice } from "./utils/note-move";
 import type {
   AppConfig,
   CustomTheme,
@@ -229,12 +230,14 @@ export async function deleteNote(vaultPath: string, path: string): Promise<void>
   return invoke("delete_note", { vaultPath, path });
 }
 
+/** Without `onConflict`, a taken file name in the destination rejects with `NOTE_EXISTS_ERROR`. */
 export async function moveNote(
   vaultPath: string,
   notePath: string,
   destNotebook: string,
+  onConflict: NameConflictChoice | null = null,
 ): Promise<string> {
-  return invoke("move_note", { vaultPath, notePath, destNotebook });
+  return invoke("move_note", { vaultPath, notePath, destNotebook, onConflict });
 }
 
 export async function getAllTags(): Promise<[string, number][]> {
@@ -425,6 +428,10 @@ export async function setTypewriterScrolling(enabled: boolean): Promise<void> {
 
 export async function setSpellcheck(enabled: boolean): Promise<void> {
   return invoke('set_spellcheck', { enabled });
+}
+
+export async function setShowNoteCounts(enabled: boolean): Promise<void> {
+  return invoke('set_show_note_counts', { enabled });
 }
 
 export async function setGeneralSettings(

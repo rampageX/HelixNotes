@@ -561,6 +561,8 @@
   "ui.show_tasks": "Afficher les tâches",
   "ui.show_daily_notes": "Afficher les notes quotidiennes",
   "ui.show_trash": "Afficher la corbeille",
+  "ui.show_note_counts": "Afficher le nombre de notes",
+  "ui.show_note_counts_description": "Affiche le nombre de notes à côté des carnets et des étiquettes dans la barre latérale.",
   "ui.show_note_switcher_in_title_bar": "Afficher le sélecteur de notes dans la barre de titre",
   "ui.show_recent_and_quick_access_notes_in_the_title_bar": "Afficher les notes récentes et l''accès rapide dans la barre de titre.",
   "ui.startup": "Démarrage",
@@ -1004,6 +1006,9 @@
   "ui.research": "Recherche",
   "ui.study": "Études",
   "ui.archive": "Archives",
+  "ui.layers": "Calques",
+  "ui.folders": "Dossiers",
+  "ui.subfolders": "Sous-dossiers",
   "ui.globe": "Globe",
   "ui.travel": "Voyages",
   "ui.creative": "Créativité",
@@ -1222,5 +1227,12 @@
   "mcp.failed": "MCP : {error}",
   "mcp.confirmWrite": "Autoriser votre client MCP à modifier les notes de « {vault} » ? Il pourra créer des notes et changer le texte, les titres, les étiquettes et l’épinglage. Les changements utilisent l’enregistrement et l’historique habituels ; les brouillons non enregistrés les bloquent. Continuez uniquement si vous faites confiance à ce client.",
   "mcp.applying": "Application d’une modification MCP…",
-  "mcp.chooseVault": "Choisir un coffre"
+  "mcp.chooseVault": "Choisir un coffre",
+  "move.noteExistsTitle": "Une note portant ce nom existe déjà",
+  "move.noteExists": "« {notebook} » contient déjà une note nommée « {name} ». La remplacer ou conserver les deux notes ? Une note remplacée est placée dans la Corbeille.",
+  "move.notesExist": "{count, plural, one {# note porte} other {# notes portent}} le même nom qu''une note de « {notebook} ». Les remplacer ou conserver les deux ? Les notes remplacées sont placées dans la Corbeille.",
+  "move.replace": "Remplacer",
+  "move.keepBoth": "Conserver les deux",
+  "move.notebookExistsTitle": "Un carnet portant ce nom existe déjà",
+  "move.notebookExists": "Un carnet nommé « {name} » existe déjà à cet endroit. Renommez l''un des deux, puis réessayez."
 }

@@ -581,6 +581,8 @@
   "ui.show_tasks": "显示任务",
   "ui.show_daily_notes": "显示每日笔记",
   "ui.show_trash": "显示回收站",
+  "ui.show_note_counts": "显示笔记数量",
+  "ui.show_note_counts_description": "在侧边栏的笔记本和标签旁显示笔记数量。",
   "ui.show_note_switcher_in_title_bar": "在标题栏显示笔记切换器",
   "ui.show_recent_and_quick_access_notes_in_the_title_bar": "在标题栏显示最近笔记和快速访问笔记。",
   "ui.startup": "启动",
@@ -1004,6 +1006,9 @@
   "ui.research": "研究",
   "ui.study": "学习",
   "ui.archive": "归档",
+  "ui.layers": "图层",
+  "ui.folders": "文件夹组",
+  "ui.subfolders": "子文件夹",
   "ui.globe": "地球",
   "ui.travel": "旅行",
   "ui.creative": "创意",
@@ -1222,5 +1227,12 @@
   "mcp.failed": "MCP：{error}",
   "mcp.confirmWrite": "允许你的 MCP 客户端编辑“{vault}”中的笔记吗？它可以新建笔记，并更改文本、标题、标签和置顶状态。编辑会走正常的保存和历史记录流程；未保存的草稿会阻止编辑。仅在你信任此客户端时继续。",
   "mcp.applying": "正在应用 MCP 编辑…",
-  "mcp.chooseVault": "选择仓库"
+  "mcp.chooseVault": "选择仓库",
+  "move.noteExistsTitle": "已存在同名笔记",
+  "move.noteExists": "“{notebook}”中已有名为“{name}”的笔记。要替换它，还是保留两者？被替换的笔记会移到回收站。",
+  "move.notesExist": "{count, plural, other {# 条笔记}}与“{notebook}”中的笔记同名。要替换它们，还是保留两者？被替换的笔记会移到回收站。",
+  "move.replace": "替换",
+  "move.keepBoth": "保留两者",
+  "move.notebookExistsTitle": "已存在同名笔记本",
+  "move.notebookExists": "该位置已有名为“{name}”的笔记本。请重命名其中一个后重试。"
 }

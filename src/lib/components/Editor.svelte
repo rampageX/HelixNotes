@@ -204,7 +204,7 @@
 			scheduleOutline();
 			scheduleOutlineActive();
 		}
-	}, { paste: handleFilePaste, drop: handleFileDrop, scroll: scheduleOutlineActive });
+	}, { paste: (event) => handleFilePaste(event, true), drop: handleFileDrop, scroll: scheduleOutlineActive });
 	$effect(() => {
 		source.setSpellcheck(spellcheck);
 		// The rich editor reads its attributes again on a state update; no transaction is needed.
@@ -2267,6 +2267,19 @@
 		});
 		return DecorationSet.create(doc, decos);
 	}
+
+	// Editor element attributes as a plugin prop: ProseMirror reads it again on every state update
+	// (spellcheck changes live). Not editorProps.attributes: TipTap spreads that into an object when it
+	// creates the view, which drops a function, so the first note opened lost these (no mobile padding).
+	const EditorAttributes = Extension.create({
+		name: 'editorAttributes',
+		addProseMirrorPlugins() {
+			return [new Plugin({
+				key: new PluginKey('editorAttributes'),
+				props: { attributes: () => ({ class: 'editor-content', spellcheck: spellcheck ? 'true' : 'false' }) },
+			})];
+		},
+	});
 
 	const ColorSwatch = Extension.create({
 		name: 'colorSwatch',
@@ -5924,11 +5937,11 @@
 					TargetRevealExtension,
 					ColorSwatch,
 				TaskMetaDim,
+				EditorAttributes,
 				...($appConfig?.enable_wiki_links ? [WikiLink, WikiLinkAutocomplete] : []),
 			],
 			content: html,
 			editorProps: {
-				attributes: () => ({ class: 'editor-content', spellcheck: spellcheck ? 'true' : 'false' }),
 				handleDOMEvents: {
 					// Prevent focus-caused scroll jumps when clicking details toggle buttons.
 					// Pre-focusing with preventScroll means TipTap's focus() call sees
@@ -7378,7 +7391,8 @@
 		return true;
 	}
 
-	function handleFilePaste(event: ClipboardEvent): boolean {
+	/** `source`: the paste is in the Markdown source/Live Preview editor, which pastes text itself. */
+	function handleFilePaste(event: ClipboardEvent, source = false): boolean {
 		const items = event.clipboardData?.items;
 		if (!items) return false;
 		for (const item of Array.from(items)) {
@@ -7403,7 +7417,9 @@
 			insertClipboardImage();
 			return true;
 		}
-		return pasteMarkdown(event, hasText, html);
+		// Rendering pasted Markdown is for the rich editor only. In source mode it would insert the
+		// text into the hidden rich editor, so nothing appeared (pasting an image link did nothing).
+		return source ? false : pasteMarkdown(event, hasText, html);
 	}
 
 	/**
@@ -10019,6 +10035,21 @@
 		background: var(--bg-tertiary);
 		padding: 2px 8px;
 		border-radius: 4px;
+	}
+
+	/* Desktop: overlay the label left of the buttons instead of adding it to the row. In a narrow
+	   pane the added width made the toolbar wrap, so the note jumped down and back up on every save. */
+	.editor-container:not(.mobile) .toolbar-actions {
+		position: relative;
+	}
+
+	.editor-container:not(.mobile) .save-indicator {
+		position: absolute;
+		right: calc(100% + 8px);
+		top: 50%;
+		transform: translateY(-50%);
+		white-space: nowrap;
+		pointer-events: none;
 	}
 
 	.save-error {

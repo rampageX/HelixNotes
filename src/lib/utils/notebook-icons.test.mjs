@@ -43,3 +43,22 @@ test('only the first icons are common', async () => {
   assert.equal(isCommonNotebookIcon('flask'), false);
   assert.equal(isCommonNotebookIcon('pen'), false);
 });
+
+test('generic nesting icons are offered in the picker and decode from saved values', async () => {
+  const { NOTEBOOK_ICON_OPTIONS, isCommonNotebookIcon } = await import(new URL('./notebook-icons.ts', import.meta.url));
+  const ids = NOTEBOOK_ICON_OPTIONS.map((option) => option.id);
+  for (const icon of ['papers', 'layers', 'folders', 'subfolder']) {
+    assert.ok(ids.includes(icon), `${icon} is missing from the picker`);
+    assert.equal(isCommonNotebookIcon(icon), false);
+    assert.deepEqual(decodeNotebookIcon(`builtin:${icon}#e11d48`), { icon, color: '#e11d48' });
+  }
+  assert.deepEqual(ids.slice(0, 8), ['book', 'folder', 'briefcase', 'home', 'star', 'heart', 'lightbulb', 'code']);
+});
+
+test('the generic nesting icons have their own glyphs', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const glyph = await readFile(new URL('../components/NotebookGlyph.svelte', import.meta.url), 'utf8');
+  for (const icon of ['papers', 'layers', 'folders', 'subfolder']) {
+    assert.ok(glyph.includes(`{:else if icon === '${icon}'}`), `${icon} has no glyph`);
+  }
+});

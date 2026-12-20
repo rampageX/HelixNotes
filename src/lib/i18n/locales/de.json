@@ -561,6 +561,8 @@
   "ui.show_tasks": "Aufgaben anzeigen",
   "ui.show_daily_notes": "Tagesnotizen anzeigen",
   "ui.show_trash": "Papierkorb anzeigen",
+  "ui.show_note_counts": "Notizanzahl anzeigen",
+  "ui.show_note_counts_description": "Zeigt die Anzahl der Notizen neben Notizbüchern und Tags in der Seitenleiste.",
   "ui.show_note_switcher_in_title_bar": "Notizwechsler in Titelleiste anzeigen",
   "ui.show_recent_and_quick_access_notes_in_the_title_bar": "Letzte Notizen und Schnellzugriff in der Titelleiste anzeigen.",
   "ui.startup": "Start",
@@ -1004,6 +1006,9 @@
   "ui.research": "Forschung",
   "ui.study": "Studium",
   "ui.archive": "Archiv",
+  "ui.layers": "Ebenen",
+  "ui.folders": "Ordnerstapel",
+  "ui.subfolders": "Unterordner",
   "ui.globe": "Globus",
   "ui.travel": "Reisen",
   "ui.creative": "Kreativ",
@@ -1222,5 +1227,12 @@
   "mcp.failed": "MCP: {error}",
   "mcp.confirmWrite": "Darf Ihr MCP-Client Notizen in „{vault}“ bearbeiten? Er kann Notizen erstellen und Text, Titel, Tags und Anheftungen ändern. Änderungen nutzen normales Speichern und den Versionsverlauf; ungespeicherte Entwürfe blockieren sie. Fahren Sie nur fort, wenn Sie diesem Client vertrauen.",
   "mcp.applying": "MCP-Änderung wird angewendet…",
-  "mcp.chooseVault": "Tresor auswählen"
+  "mcp.chooseVault": "Tresor auswählen",
+  "move.noteExistsTitle": "Eine Notiz mit diesem Namen existiert bereits",
+  "move.noteExists": "„{notebook}“ enthält bereits eine Notiz namens „{name}“. Ersetzen oder beide Notizen behalten? Eine ersetzte Notiz wird in den Papierkorb verschoben.",
+  "move.notesExist": "{count, plural, one {# Notiz hat} other {# Notizen haben}} denselben Namen wie eine Notiz in „{notebook}“. Ersetzen oder beide behalten? Ersetzte Notizen werden in den Papierkorb verschoben.",
+  "move.replace": "Ersetzen",
+  "move.keepBoth": "Beide behalten",
+  "move.notebookExistsTitle": "Ein Notizbuch mit diesem Namen existiert bereits",
+  "move.notebookExists": "Dort gibt es bereits ein Notizbuch namens „{name}“. Benennen Sie eines davon um und versuchen Sie es erneut."
 }

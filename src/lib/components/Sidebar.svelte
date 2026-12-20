@@ -33,6 +33,7 @@
 	import type { NotebookEntry } from '$lib/types';
 	import { isMobile } from '$lib/platform';
 	import { decodeNoteDragPaths } from '$lib/utils/note-drag';
+	import { displayName, isNotebookExistsError, moveNotes, type NameConflictChoice } from '$lib/utils/note-move';
 	import { notebookAppearance, tagAppearance } from '$lib/utils/appearance-mutations';
 	import NotebookGlyph from './NotebookGlyph.svelte';
 	import TagLabel from './TagLabel.svelte';
@@ -82,6 +83,9 @@
 		$appConfig?.show_trash !== false
 	);
 
+	// Note counts next to notebooks and tags; a config without the key keeps them visible.
+	const showNoteCounts = $derived($appConfig?.show_note_counts !== false);
+
 	let editingNotebook = $state<string | null>(null);
 	let editValue = $state('');
 	let renameInput: HTMLInputElement | null = $state(null);
@@ -92,6 +96,8 @@
 	let dropTargetPath = $state<string | null>(null);
 	let dropPosition = $state<'above' | 'into' | 'below' | null>(null);
 	let draggedNotebookPath = $state<string | null>(null);
+	let noteMoveConflict = $state<{ paths: string[]; dest: string } | null>(null);
+	let notebookExists = $state<string | null>(null);
 	let nbPointer: { src: string } | null = null;
 
 	// Notebook paths arrive from Rust with native separators (backslashes on Windows), so path math must be separator-agnostic.
@@ -445,24 +451,34 @@
 		const notePaths = [...new Set(decodeNoteDragPaths(payload))]
 			.filter((path) => norm(parentOf(path)) !== norm(nb.path));
 		if (notePaths.length === 0) return;
+		await moveNotesInto(notePaths, nb.path);
+	}
+
+	async function moveNotesInto(notePaths: string[], destPath: string, choice: NameConflictChoice | null = null) {
 		const release = await onBeforePathMutation();
 		if (!release) return;
+		let taken: string[] | null = null;
 		try {
 			if (!ownerIsCurrent()) return;
-			for (const notePath of notePaths) {
-				try {
-					const newPath = await moveNote(ownerVault!, notePath, nb.path);
-					if (!ownerIsCurrent()) return;
-					migratePaths(notePath, newPath);
-					await onPathsMoved(notePath, newPath);
-				} catch (error) {
-					console.error('Failed to move note:', notePath, error);
-				}
-			}
+			taken = await moveNotes(notePaths, (path) => moveNote(ownerVault!, path, destPath, choice), async (oldPath, newPath) => {
+				if (!ownerIsCurrent()) return false;
+				const replacedOpen = choice === 'replace' && norm($activeNotePath ?? '') === norm(newPath);
+				migratePaths(oldPath, newPath);
+				await onPathsMoved(oldPath, newPath);
+				// The open note was replaced: show the note that took its place.
+				if (replacedOpen) await onPathsMoved(newPath, newPath);
+			});
 			if (ownerIsCurrent()) await refresh();
 		} finally {
 			release();
 		}
+		if (taken?.length && ownerIsCurrent()) noteMoveConflict = { paths: taken, dest: destPath };
+	}
+
+	function resolveNoteMoveConflict(choice: NameConflictChoice) {
+		const pending = noteMoveConflict;
+		noteMoveConflict = null;
+		if (pending) void moveNotesInto(pending.paths, pending.dest, choice);
 	}
 
 	async function handleNotebookDrop(e: DragEvent, destPath: string) {
@@ -490,7 +506,8 @@
 			await onPathsMoved(srcPath, newPath);
 			if (ownerIsCurrent()) await refresh();
 		} catch (error) {
-			console.error('Failed to move notebook:', error);
+			if (isNotebookExistsError(error)) notebookExists = baseOf(srcPath);
+			else console.error('Failed to move notebook:', error);
 		} finally {
 			release();
 		}
@@ -623,7 +640,8 @@
 			// Auto-enable manual mode (the act of reordering implies user wants this)
 			if ($notebookSortMode !== 'manual') $notebookSortMode = 'manual';
 		} catch (e) {
-			console.error('Failed to reorder notebook:', e);
+			if (isNotebookExistsError(e)) notebookExists = baseOf(srcPath);
+			else console.error('Failed to reorder notebook:', e);
 		} finally {
 			release();
 		}
@@ -991,7 +1009,7 @@
 						<path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
 					</svg>
 					</span>
-					<span class="notebook-name">{$ui("ui.unfiled_notes")} <span class="notebook-count">{$rootNoteCount}</span></span>
+					<span class="notebook-name">{$ui("ui.unfiled_notes")} {#if showNoteCounts}<span class="notebook-count">{$rootNoteCount}</span>{/if}</span>
 					</button>
 				{/if}
 				{#each sortedNotebooks as nb (nb.path)}
@@ -1002,7 +1020,7 @@
 				<div class="tags-section-inline">
 					<button class="section-header" onclick={() => tagsCollapsed = !tagsCollapsed}>
 						<span class="section-title">{$ui("ui.tags_848eed")}</span>
-						<span class="tag-count" style="margin-left: auto">{$tags.length}</span>
+						{#if showNoteCounts}<span class="tag-count" style="margin-left: auto">{$tags.length}</span>{/if}
 					</button>
 					{#if !tagsCollapsed}
 						<div class="tag-list">
@@ -1019,7 +1037,7 @@
 			<div class="tags-section">
 				<button class="section-header" onclick={() => tagsCollapsed = !tagsCollapsed}>
 					<span class="section-title">{$ui("ui.tags_848eed")}</span>
-					<span class="tag-count" style="margin-left: auto">{$tags.length}</span>
+					{#if showNoteCounts}<span class="tag-count" style="margin-left: auto">{$tags.length}</span>{/if}
 				</button>
 				{#if !tagsCollapsed}
 					<div class="tag-list">
@@ -1211,6 +1229,32 @@
 	/>
 {/if}
 
+{#if noteMoveConflict}
+	<ConfirmDialog
+		title={$ui('move.noteExistsTitle')}
+		message={noteMoveConflict.paths.length === 1
+			? $ui('move.noteExists', { name: displayName(noteMoveConflict.paths[0]), notebook: displayName(noteMoveConflict.dest) })
+			: $ui('move.notesExist', { count: noteMoveConflict.paths.length, notebook: displayName(noteMoveConflict.dest) })}
+		confirmLabel={$ui('move.replace')}
+		altLabel={$ui('move.keepBoth')}
+		cancelLabel={$ui('ui.cancel')}
+		mobile={isMobile}
+		onconfirm={() => resolveNoteMoveConflict('replace')}
+		onalt={() => resolveNoteMoveConflict('keep_both')}
+		oncancel={() => noteMoveConflict = null}
+	/>
+{/if}
+
+{#if notebookExists}
+	<ConfirmDialog
+		title={$ui('move.notebookExistsTitle')}
+		message={$ui('move.notebookExists', { name: notebookExists })}
+		cancelLabel={$ui('ui.close')}
+		mobile={isMobile}
+		oncancel={() => notebookExists = null}
+	/>
+{/if}
+
 {#snippet tagRow(tag: string, count: number)}
 	<div class="tag-row">
 		<button
@@ -1222,7 +1266,7 @@
 			<span class="tag-label-slot">
 				<TagLabel name={tag} size={isMobile ? 16 : 14} />
 			</span>
-			<span class="tag-count">{count}</span>
+			{#if showNoteCounts}<span class="tag-count">{count}</span>{/if}
 		</button>
 		{#if isMobile}
 			<button
@@ -1350,7 +1394,7 @@
 			</svg>
 		{/if}
 		</span>
-			<span class="notebook-name">{nb.name} <span class="notebook-count">{nb.note_count}</span></span>
+			<span class="notebook-name">{nb.name} {#if showNoteCounts}<span class="notebook-count">{nb.note_count}</span>{/if}</span>
 			{#if $notebookSortMode === 'manual'}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<span

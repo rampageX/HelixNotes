@@ -44,6 +44,7 @@
 	import { formatRelativeTime, formatDate } from '$lib/utils/time';
 	import { openNoteWindow } from '$lib/utils/window';
 	import { encodeNoteDragPaths } from '$lib/utils/note-drag';
+	import { displayName, moveNotes, type NameConflictChoice } from '$lib/utils/note-move';
 	import { tagIterationKey } from '$lib/utils/tag-styles';
 	import { updateNoteList } from '$lib/utils/note-list-updates';
 	import { buildNoteListRows, noteListOffsets, noteListWindow, noteListRevealScrollTop } from '$lib/utils/note-list-window';
@@ -154,6 +155,7 @@
 	let editValue = $state('');
 	let renameInput: HTMLInputElement | null = $state(null);
 	let movePickerNote = $state<NoteEntry | null>(null);
+	let noteMoveConflict = $state<{ paths: string[]; dest: string } | null>(null);
 	let tagEditNote = $state<NoteEntry | null>(null);
 	let tagEditTags = $state<string[]>([]);
 
@@ -1016,22 +1018,41 @@
 	async function handleMoveNote(note: NoteEntry, destPath: string) {
 		contextMenu = null;
 		movePickerNote = null;
-		const release = $activeNotePath === note.path ? await onBeforePathMutation() : () => {};
-		if (!release) return;
+		await moveNotesTo([note.path], destPath);
+	}
+
+	// Notes whose name is taken in the destination stay put; one dialog then asks what to do with all of them.
+	async function moveNotesTo(paths: string[], destPath: string, choice: NameConflictChoice | null = null) {
+		const mutatesOpenNote = choice === 'replace' || (!!$activeNotePath && paths.includes($activeNotePath));
+		const release = mutatesOpenNote ? await onBeforePathMutation() : () => {};
+		if (!release) return false;
+		let taken: string[] | null = null;
 		try {
-			if (!ownerIsCurrent()) return;
-			const newPath = await moveNote(ownerVault!, note.path, destPath);
-			if (!ownerIsCurrent()) return;
-			renameManualNoteOrderPath(note.path, newPath);
+			if (!ownerIsCurrent()) return false;
+			taken = await moveNotes(paths, (path) => moveNote(ownerVault!, path, destPath, choice), async (oldPath, newPath) => {
+				if (!ownerIsCurrent()) return false;
+				const replacedOpen = choice === 'replace' && $activeNotePath === newPath;
+				renameManualNoteOrderPath(oldPath, newPath);
+				await onPathsMoved(oldPath, newPath);
+				// The open note was replaced: show the note that took its place.
+				if (replacedOpen) await onPathsMoved(newPath, newPath);
+				$notes = $notes.filter(note => note.path !== oldPath);
+			});
 			noteCache.clear();
-			$notes = $notes.filter(n => n.path !== note.path);
-			await onPathsMoved(note.path, newPath);
-			if (ownerIsCurrent()) onNoteMoved();
-		} catch (e) {
-			console.error('Failed to move note:', e);
+			if (!ownerIsCurrent()) return false;
+			if (choice === 'replace') await refresh(true);
+			onNoteMoved();
 		} finally {
 			release();
 		}
+		if (taken?.length && ownerIsCurrent()) noteMoveConflict = { paths: taken, dest: destPath };
+		return true;
+	}
+
+	function resolveNoteMoveConflict(choice: NameConflictChoice) {
+		const pending = noteMoveConflict;
+		noteMoveConflict = null;
+		if (pending) void moveNotesTo(pending.paths, pending.dest, choice);
 	}
 
 	function isFiled(note: NoteEntry): boolean {
@@ -1189,28 +1210,7 @@
 	}
 
 	async function handleBatchMove(destPath: string) {
-		const toMove = new Set(selectedPaths);
-		const release = $activeNotePath && toMove.has($activeNotePath) ? await onBeforePathMutation() : () => {};
-		if (!release) return;
-		try {
-			if (!ownerIsCurrent()) return;
-			for (const path of toMove) {
-				try {
-					const newPath = await moveNote(ownerVault!, path, destPath);
-					if (!ownerIsCurrent()) return;
-					renameManualNoteOrderPath(path, newPath);
-					await onPathsMoved(path, newPath);
-					$notes = $notes.filter(note => note.path !== path);
-				} catch (error) {
-					console.error('Failed to move:', path, error);
-				}
-			}
-			noteCache.clear();
-			clearSelection();
-			if (ownerIsCurrent()) onNoteMoved();
-		} finally {
-			release();
-		}
+		if (await moveNotesTo([...selectedPaths], destPath)) clearSelection();
 	}
 
 	async function handleBatchRestore() {
@@ -1914,6 +1914,22 @@
 		mobile={isMobile}
 		onconfirm={() => settlePendingDelete(true)}
 		oncancel={() => settlePendingDelete(false)}
+	/>
+{/if}
+
+{#if noteMoveConflict}
+	<ConfirmDialog
+		title={$ui('move.noteExistsTitle')}
+		message={noteMoveConflict.paths.length === 1
+			? $ui('move.noteExists', { name: displayName(noteMoveConflict.paths[0]), notebook: displayName(noteMoveConflict.dest) })
+			: $ui('move.notesExist', { count: noteMoveConflict.paths.length, notebook: displayName(noteMoveConflict.dest) })}
+		confirmLabel={$ui('move.replace')}
+		altLabel={$ui('move.keepBoth')}
+		cancelLabel={$ui('ui.cancel')}
+		mobile={isMobile}
+		onconfirm={() => resolveNoteMoveConflict('replace')}
+		onalt={() => resolveNoteMoveConflict('keep_both')}
+		oncancel={() => noteMoveConflict = null}
 	/>
 {/if}
 
