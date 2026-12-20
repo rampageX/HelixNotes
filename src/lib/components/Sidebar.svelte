@@ -460,9 +460,11 @@
 		let taken: string[] | null = null;
 		try {
 			if (!ownerIsCurrent()) return;
-			taken = await moveNotes(notePaths, (path) => moveNote(ownerVault!, path, destPath, choice), async (oldPath, newPath) => {
+			taken = await moveNotes(notePaths, (path, takenInBatch) => moveNote(ownerVault!, path, destPath, takenInBatch ? 'keep_both' : choice), async (oldPath, newPath) => {
 				if (!ownerIsCurrent()) return false;
 				const replacedOpen = choice === 'replace' && norm($activeNotePath ?? '') === norm(newPath);
+				// The replaced note is in Trash now; drop its entry so the moved note is listed once.
+				if (choice === 'replace') $notes = $notes.filter((note) => norm(note.path) !== norm(newPath));
 				migratePaths(oldPath, newPath);
 				await onPathsMoved(oldPath, newPath);
 				// The open note was replaced: show the note that took its place.

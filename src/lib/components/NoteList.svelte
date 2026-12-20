@@ -1021,6 +1021,8 @@
 		await moveNotesTo([note.path], destPath);
 	}
 
+	const samePath = (a: string | null, b: string) => !!a && a.replace(/\\/g, '/') === b.replace(/\\/g, '/');
+
 	// Notes whose name is taken in the destination stay put; one dialog then asks what to do with all of them.
 	async function moveNotesTo(paths: string[], destPath: string, choice: NameConflictChoice | null = null) {
 		const mutatesOpenNote = choice === 'replace' || (!!$activeNotePath && paths.includes($activeNotePath));
@@ -1029,9 +1031,9 @@
 		let taken: string[] | null = null;
 		try {
 			if (!ownerIsCurrent()) return false;
-			taken = await moveNotes(paths, (path) => moveNote(ownerVault!, path, destPath, choice), async (oldPath, newPath) => {
+			taken = await moveNotes(paths, (path, takenInBatch) => moveNote(ownerVault!, path, destPath, takenInBatch ? 'keep_both' : choice), async (oldPath, newPath) => {
 				if (!ownerIsCurrent()) return false;
-				const replacedOpen = choice === 'replace' && $activeNotePath === newPath;
+				const replacedOpen = choice === 'replace' && samePath($activeNotePath, newPath);
 				renameManualNoteOrderPath(oldPath, newPath);
 				await onPathsMoved(oldPath, newPath);
 				// The open note was replaced: show the note that took its place.

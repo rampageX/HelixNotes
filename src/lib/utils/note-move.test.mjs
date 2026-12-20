@@ -40,3 +40,17 @@ test('recognizes the conflict errors and names notes and notebooks on every plat
   assert.equal(displayName('C:\\Vault\\Work'), 'Work');
   assert.equal(displayName('/vault/Work/'), 'Work');
 });
+
+test('a note never replaces one moved earlier in the same batch', async () => {
+  const calls = [];
+  const taken = await moveNotes(
+    ['/v/A/x.md', '/v/B/X.md', '/v/B/y.md'],
+    async (path, takenInBatch) => {
+      calls.push([path, takenInBatch]);
+      return takenInBatch ? '/v/C/X 1.md' : path.replace(/\/v\/[AB]\//, '/v/C/');
+    },
+    async () => {},
+  );
+  assert.deepEqual(taken, []);
+  assert.deepEqual(calls, [['/v/A/x.md', false], ['/v/B/X.md', true], ['/v/B/y.md', false]]);
+});

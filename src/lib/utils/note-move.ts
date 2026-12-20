@@ -16,17 +16,22 @@ export function displayName(path: string): string {
 
 /**
  * Move notes one by one. `moved` runs after each move and may return false to stop.
+ * `move` is told when the name was already taken by a note moved earlier in this batch: that
+ * note must never be replaced, so the caller keeps both.
  * Returns the notes whose name is taken in the destination (left in place), or null when stopped.
  */
 export async function moveNotes(
   paths: Iterable<string>,
-  move: (path: string) => Promise<string>,
+  move: (path: string, takenInBatch: boolean) => Promise<string>,
   moved: (oldPath: string, newPath: string) => Promise<boolean | void>,
 ): Promise<string[] | null> {
   const taken: string[] = [];
+  const movedNames = new Set<string>();
+  const nameOf = (path: string) => displayName(path).toLowerCase();
   for (const path of paths) {
     try {
-      const newPath = await move(path);
+      const newPath = await move(path, movedNames.has(nameOf(path)));
+      movedNames.add(nameOf(newPath));
       if ((await moved(path, newPath)) === false) return null;
     } catch (error) {
       if (isNoteExistsError(error)) taken.push(path);
