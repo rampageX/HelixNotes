@@ -8340,8 +8340,8 @@
 					</button>
 				</div>
 				{/if}
-				{#if $editorDirty}
-					<span class="save-indicator">{$ui("ui.unsaved")}</span>
+				{#if $editorDirty || !isMobile}
+					<span class="save-indicator" class:pending={$editorDirty} aria-hidden={!$editorDirty}>{$ui("ui.unsaved")}</span>
 				{/if}
 				{#if $readOnly}
 					<span class="readonly-indicator">{$ui("ui.view_mode")}</span>
@@ -10037,19 +10037,15 @@
 		border-radius: 4px;
 	}
 
-	/* Desktop: overlay the label left of the buttons instead of adding it to the row. In a narrow
-	   pane the added width made the toolbar wrap, so the note jumped down and back up on every save. */
-	.editor-container:not(.mobile) .toolbar-actions {
-		position: relative;
+	/* Desktop: the label keeps its place in the row and is only hidden while nothing is pending.
+	   Added and removed, it made a narrow toolbar wrap, so the note jumped down and back up on every
+	   save; laid over the row instead, it covered the end of the title. */
+	.editor-container:not(.mobile) .save-indicator {
+		white-space: nowrap;
 	}
 
-	.editor-container:not(.mobile) .save-indicator {
-		position: absolute;
-		right: calc(100% + 8px);
-		top: 50%;
-		transform: translateY(-50%);
-		white-space: nowrap;
-		pointer-events: none;
+	.editor-container:not(.mobile) .save-indicator:not(.pending) {
+		visibility: hidden;
 	}
 
 	.save-error {
