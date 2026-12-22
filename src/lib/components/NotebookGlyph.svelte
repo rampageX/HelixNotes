@@ -4,6 +4,9 @@
   let { icon, size = 18 }: { icon: NotebookIconId; size?: number } = $props();
 </script>
 
+<!-- The layers, folders and subfolder paths are from Lucide (https://lucide.dev), ISC License,
+     Copyright (c) Lucide Contributors 2022; portions Copyright (c) Cole Bemis 2013-2022 (Feather, MIT). -->
+
 <svg
   width={size}
   height={size}
