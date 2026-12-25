@@ -32,3 +32,19 @@ test('without a confirm action the dialog only informs and closes', async ({ pag
 	await dialog.getByRole('button', { name: 'Close' }).click();
 	expect(await choices(page)).toEqual(['cancel', 'cancel']);
 });
+
+test('on a phone the three choices stack at full width, the main action on top', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 800 });
+	await page.goto('/?fixture=confirm&mobile');
+	const buttons = page.getByRole('alertdialog').getByRole('button');
+	await expect(buttons).toHaveCount(3);
+	const boxes = await buttons.evaluateAll((buttons) =>
+		buttons.map((button) => { const r = button.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width }; }));
+	const [cancel, keepBoth, replace] = boxes;
+	expect(replace.y).toBeLessThan(keepBoth.y);
+	expect(keepBoth.y).toBeLessThan(cancel.y);
+	for (const box of boxes) {
+		expect(box.x).toBe(replace.x);
+		expect(box.width).toBe(replace.width);
+	}
+});
