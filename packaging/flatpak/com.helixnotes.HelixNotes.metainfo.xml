@@ -22,6 +22,9 @@
   <url type="bugtracker">https://gitlab.com/ArkHost/HelixNotes/-/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.4.0" type="stable" date="2026-12-25">
+      <description><p>Let AI clients connected over MCP create notes, ask before replacing a note with the same name when moving, add a setting to hide note counts and four generic notebook icons. Fix pasting in the Markdown source editor, the note jumping while unsaved, and missing side padding on Android.</p></description>
+    </release>
     <release version="1.3.9" type="stable" date="2026-12-15">
       <description><p>Add per-notebook sort order, optional spellcheck and typewriter scrolling, Simplified Chinese and Japanese, and Android sharing. Fix code-note data loss, WebDAV sync behind compressing proxies, and Flatpak clipboard and template issues.</p></description>
     </release>

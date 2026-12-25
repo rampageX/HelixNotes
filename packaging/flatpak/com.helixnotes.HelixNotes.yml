@@ -65,7 +65,7 @@ modules:
     sources:
       - type: git
         url: https://gitlab.com/ArkHost/HelixNotes.git
-        commit: 2afb68303209a4b005f326661b7fd81068262a08
+        commit: 6f630b2e6279674e6a31f8e29fdb8be3d036a985
         disable-submodules: true
       - type: file
         path: com.helixnotes.HelixNotes.metainfo.xml
