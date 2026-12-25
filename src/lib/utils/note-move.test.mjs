@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { displayName, isNotebookExistsError, isNoteExistsError, moveNotes } from './note-move.ts';
+import { displayName, isNotebookExistsError, isNoteExistsError, moveNotes, replacedBy } from './note-move.ts';
 
 test('moves free names, collects taken ones and keeps going after other failures', async (t) => {
   t.mock.method(console, 'error', () => {});
@@ -53,4 +53,12 @@ test('a note never replaces one moved earlier in the same batch', async () => {
   );
   assert.deepEqual(taken, []);
   assert.deepEqual(calls, [['/v/A/x.md', false], ['/v/B/X.md', true], ['/v/B/y.md', false]]);
+});
+
+test('the replaced open note is found whatever the letter case or separators', () => {
+  assert.ok(replacedBy('/v/Target/Note.md', '/v/Target/Note.md'));
+  assert.ok(replacedBy('C:\\Vault\\Target\\Note.md', 'C:\\Vault\\Target\\note.md'));
+  assert.ok(replacedBy('C:\\Vault\\Target\\Note.md', 'C:/Vault/Target/Note.md'));
+  assert.ok(!replacedBy('/v/Target/Other.md', '/v/Target/Note.md'));
+  assert.ok(!replacedBy(null, '/v/Target/Note.md'));
 });

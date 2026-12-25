@@ -15,6 +15,15 @@ export function displayName(path: string): string {
 }
 
 /**
+ * Whether the open note at `path` is the one a Replace into `newPath` sent to the Trash. Letter case
+ * is ignored: on Windows, macOS and Android storage `Note.md` and `note.md` are the same file.
+ */
+export function replacedBy(path: string | null, newPath: string): boolean {
+  const key = (value: string) => value.replace(/\\/g, "/").toLowerCase();
+  return !!path && key(path) === key(newPath);
+}
+
+/**
  * Move notes one by one. `moved` runs after each move and may return false to stop.
  * `move` is told when the name was already taken by a note moved earlier in this batch: that
  * note must never be replaced, so the caller keeps both.
