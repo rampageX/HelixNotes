@@ -33,7 +33,7 @@
 	import type { NotebookEntry } from '$lib/types';
 	import { isMobile } from '$lib/platform';
 	import { decodeNoteDragPaths } from '$lib/utils/note-drag';
-	import { displayName, isNotebookExistsError, moveNotes, type NameConflictChoice } from '$lib/utils/note-move';
+	import { displayName, isNotebookExistsError, moveNotes, replacedBy, type NameConflictChoice } from '$lib/utils/note-move';
 	import { notebookAppearance, tagAppearance } from '$lib/utils/appearance-mutations';
 	import NotebookGlyph from './NotebookGlyph.svelte';
 	import TagLabel from './TagLabel.svelte';
@@ -462,13 +462,13 @@
 			if (!ownerIsCurrent()) return;
 			taken = await moveNotes(notePaths, (path, takenInBatch) => moveNote(ownerVault!, path, destPath, takenInBatch ? 'keep_both' : choice), async (oldPath, newPath) => {
 				if (!ownerIsCurrent()) return false;
-				const replacedOpen = choice === 'replace' && norm($activeNotePath ?? '') === norm(newPath);
+				const replacedOpen = choice === 'replace' && replacedBy($activeNotePath, newPath) ? $activeNotePath : null;
 				// The replaced note is in Trash now; drop its entry so the moved note is listed once.
-				if (choice === 'replace') $notes = $notes.filter((note) => norm(note.path) !== norm(newPath));
+				if (choice === 'replace') $notes = $notes.filter((note) => !replacedBy(note.path, newPath));
 				migratePaths(oldPath, newPath);
 				await onPathsMoved(oldPath, newPath);
-				// The open note was replaced: show the note that took its place.
-				if (replacedOpen) await onPathsMoved(newPath, newPath);
+				// The open note was replaced: show the note that took its place, under its own path.
+				if (replacedOpen) await onPathsMoved(replacedOpen, newPath);
 			});
 			if (ownerIsCurrent()) await refresh();
 		} finally {

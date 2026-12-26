@@ -40,7 +40,7 @@
 	<div class="delete-confirm" class:mobile role="alertdialog" aria-modal="true" aria-labelledby="delete-confirm-title" aria-describedby="delete-confirm-message" tabindex="-1">
 		<h4 id="delete-confirm-title">{title}</h4>
 		<p id="delete-confirm-message">{message}</p>
-		<div class="delete-confirm-actions">
+		<div class="delete-confirm-actions" class:stacked={mobile && !!altLabel && !!onalt}>
 			<button class="delete-confirm-cancel" bind:this={cancelButton} onclick={oncancel}>{cancelLabel}</button>
 			{#if altLabel && onalt}<button class="delete-confirm-alt" onclick={onalt}>{altLabel}</button>{/if}
 			{#if confirmLabel && onconfirm}<button class="delete-confirm-btn" onclick={onconfirm}>{confirmLabel}</button>{/if}
@@ -139,5 +139,11 @@
 		padding: 10px 20px;
 		font-size: 14px;
 		min-height: 44px;
+	}
+
+	/* Three choices do not fit side by side on a phone: stack them, the main action on top. */
+	.delete-confirm-actions.stacked {
+		flex-direction: column-reverse;
+		align-items: stretch;
 	}
 </style>

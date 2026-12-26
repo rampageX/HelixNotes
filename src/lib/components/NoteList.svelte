@@ -44,7 +44,7 @@
 	import { formatRelativeTime, formatDate } from '$lib/utils/time';
 	import { openNoteWindow } from '$lib/utils/window';
 	import { encodeNoteDragPaths } from '$lib/utils/note-drag';
-	import { displayName, moveNotes, type NameConflictChoice } from '$lib/utils/note-move';
+	import { displayName, moveNotes, replacedBy, type NameConflictChoice } from '$lib/utils/note-move';
 	import { tagIterationKey } from '$lib/utils/tag-styles';
 	import { updateNoteList } from '$lib/utils/note-list-updates';
 	import { buildNoteListRows, noteListOffsets, noteListWindow, noteListRevealScrollTop } from '$lib/utils/note-list-window';
@@ -1021,8 +1021,6 @@
 		await moveNotesTo([note.path], destPath);
 	}
 
-	const samePath = (a: string | null, b: string) => !!a && a.replace(/\\/g, '/') === b.replace(/\\/g, '/');
-
 	// Notes whose name is taken in the destination stay put; one dialog then asks what to do with all of them.
 	async function moveNotesTo(paths: string[], destPath: string, choice: NameConflictChoice | null = null) {
 		const mutatesOpenNote = choice === 'replace' || (!!$activeNotePath && paths.includes($activeNotePath));
@@ -1033,11 +1031,11 @@
 			if (!ownerIsCurrent()) return false;
 			taken = await moveNotes(paths, (path, takenInBatch) => moveNote(ownerVault!, path, destPath, takenInBatch ? 'keep_both' : choice), async (oldPath, newPath) => {
 				if (!ownerIsCurrent()) return false;
-				const replacedOpen = choice === 'replace' && samePath($activeNotePath, newPath);
+				const replacedOpen = choice === 'replace' && replacedBy($activeNotePath, newPath) ? $activeNotePath : null;
 				renameManualNoteOrderPath(oldPath, newPath);
 				await onPathsMoved(oldPath, newPath);
-				// The open note was replaced: show the note that took its place.
-				if (replacedOpen) await onPathsMoved(newPath, newPath);
+				// The open note was replaced: show the note that took its place, under its own path.
+				if (replacedOpen) await onPathsMoved(replacedOpen, newPath);
 				$notes = $notes.filter(note => note.path !== oldPath);
 			});
 			noteCache.clear();
